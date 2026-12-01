@@ -271,6 +271,7 @@
   .gh{display:inline-block;margin-top:22px;color:var(--ultra);border:1.5px solid var(--ultra);padding:8px 14px;font-size:12px;text-decoration:none;transition:background .2s,color .2s}
   .gh:hover{background:var(--ultra);color:#fff}
   @media(max-width:760px){.brief{grid-template-columns:1fr;gap:22px}}
+  .subs{align-items:start}
   .subs>article:only-child{grid-column:1/-1}
   .subs>article:only-child .info.sm{grid-template-columns:repeat(4,1fr)}
   .subs>article:only-child .info.sm>div{padding-left:0}
@@ -357,31 +358,24 @@
       </div></div>
     </article>
 
-    <!-- 03 웨어러블 -->
-    <article class="case">
-      <div class="case-head">
-        <div class="num">03</div>
-        <div>
-          <span class="award mono"><span class="ko">교내 비교과 프로그램 — 2등</span></span>
-          <h3 class="riso">웨어러블 AI 엣지 컴퓨팅<small>손목 위의 운동 코치</small></h3>
-        </div>
-      </div>
-      <div class="question grain"><span class="mono">Question</span><p>운동 중인 사람은 손목 위 작은 원형 화면에서, 무엇을 얼마나 짧은 시간 안에 읽을 수 있어야 할까?</p></div>
-      <dl class="info"><div><dt class="mono">What</dt><dd>스마트워치형 웨어러블</dd></div><div><dt class="mono">When</dt><dd>2026.08 – 09</dd></div><div><dt class="mono">Team</dt><dd>5인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>PM · 운동 동작 분류</b></dd></div><div><dt class="mono">Stack</dt><dd>Seeed XIAO ESP32S3 · Round Display · Edge Impulse · Arduino · LVGL</dd></div></dl>
-      <button class="more-tg" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
-      <div class="more"><div class="more-in">
-      <div class="body">
-        <div class="brief">
-          <div class="b-what"><h4 class="mono">Project</h4><p>ESP32S3 원형 디스플레이로 만든 손목 위 운동 코치. 운동 동작 분류, 타이머·스톱워치·만보기, 프레젠테이션 리모컨 기능을 담았다.</p></div>
-          <div class="b-mine"><h4 class="mono">내가 한 것</h4><ul><li><b>PM</b> — 기획, 기능 범위와 역할 분담, 진행 관리</li><li><b>운동 동작 분류</b> — 자이로 센서값을 Edge Impulse로 학습시켜 원형 화면에 운동 보조 화면으로 표시</li><li>카메라 화상 회의는 배선에 접지가 없다고 판단해 범위에서 제외</li><li>한글 경로로 생긴 ESP32 빌드 오류의 원인을 찾아 해결</li></ul></div>
-        </div>
-        <div class="placeholder grain"><span class="mono">[ 기기 착용 사진 · 분류 화면 · 시연 영상 ]</span></div>
-      </div>
-      </div></div>
-    </article>
 
     <!-- SUB -->
     <div class="subs" style="margin-top:40px">
+      <article class="sub">
+        <div class="num">03</div>
+        <h3>웨어러블 AI 엣지 컴퓨팅<br><small style="font-size:16px;color:var(--mute);font-weight:600">손목 위의 운동 코치</small></h3>
+        <dl class="info sm"><div><dt class="mono">What</dt><dd>스마트워치형 웨어러블 · 교내 비교과 2등</dd></div><div><dt class="mono">When</dt><dd>2026.08 – 09</dd></div><div><dt class="mono">Team</dt><dd>5인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>PM · 운동 동작 분류</b></dd></div></dl>
+        <div class="placeholder grain" style="aspect-ratio:16/9"><span class="mono">[ 기기 착용 사진 · 분류 화면 · 시연 영상 ]</span></div>
+        <button class="more-tg sm" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="more"><div class="more-in">
+        <ul>
+          <li>ESP32S3 원형 디스플레이로 만든 손목 위 운동 코치 — 동작 분류, 타이머·스톱워치·만보기, 프레젠테이션 리모컨</li>
+          <li><b>PM</b> — 기획, 기능 범위와 역할 분담, 진행 관리</li>
+          <li><b>운동 동작 분류</b> — 자이로 센서값을 Edge Impulse로 학습시켜 원형 화면에 운동 보조 화면으로 표시</li>
+          <li>카메라 화상 회의는 배선에 접지가 없다고 판단해 범위에서 제외, 한글 경로 ESP32 빌드 오류 해결</li>
+        </ul>
+        </div></div>
+      </article>
       <article class="sub">
         <div class="num">04</div>
         <h3><span class="en">Techweek Robot</span><br><small style="font-size:16px;color:var(--mute);font-weight:600">지도 없는 공간을 스스로 탐색하는 로봇</small></h3>
