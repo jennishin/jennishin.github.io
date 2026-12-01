@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEN — Shin Jieun</title>
+<meta name="description" content="사람이 쓰는 AI와 기기를, 구조부터 설계하고 보이게 만듭니다. 신지은(JEN) 포트폴리오.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ultra:#1C38D0; --deep:#1428A8; --sky:#B9D4EE;
+    --paper:#EDEFF2; --ink:#0F1538; --mute:rgba(15,21,56,.62); --line:rgba(15,21,56,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{word-break:keep-all;font-family:"Pretendard","Noto Sans KR",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  .mono{font-family:"ChosunGu","Pretendard","Noto Sans KR",sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.14;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .grain::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* stitch · halftone · riso */
+  .riso{text-shadow:none}
+  .riso small{text-shadow:none}
+  .hero .riso{text-shadow:none}
+  .halftone{position:absolute;border-radius:50%;pointer-events:none;
+    background-image:radial-gradient(var(--c,#fff) 34%,transparent 36%);background-size:var(--s,11px) var(--s,11px);
+    -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 68%);mask-image:radial-gradient(circle,#000 8%,transparent 68%)}
+  .seam{max-width:1160px;margin:0 auto;padding:0 32px;height:20px;position:relative}
+  .seam::before{content:"";position:absolute;left:32px;right:32px;top:9px;height:2px;
+    background:repeating-linear-gradient(90deg,var(--ultra) 0 14px,transparent 14px 24px);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.6,.1,.2,1)}
+  .seam.in::before{transform:scaleX(1)}
+  .hint{position:absolute;z-index:4;right:32px;bottom:64px;display:flex;gap:12px;align-items:center;color:#fff;opacity:.9}
+  .hint button{font-family:"ChosunGu","Pretendard",sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.8);padding:7px 12px;cursor:pointer;min-height:34px}
+  .hint button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  .hero h1.name{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,9vw,128px);line-height:.95;letter-spacing:-.02em;margin-left:.02em;text-shadow:none;opacity:.92}
+  .statement{margin-top:28px;font-size:clamp(20px,2.2vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.4}
+  .major{margin-top:10px;font-size:14px;opacity:.85}
+  .hero .lines{margin-top:30px;max-width:640px}
+  .award-line{margin-top:24px;font-family:"Hahmlet",serif;font-weight:300;font-size:13.5px;line-height:1.9;opacity:.85;letter-spacing:-.01em;max-width:640px;display:flex;flex-wrap:wrap;column-gap:6px}
+  .award-line span{white-space:nowrap}.award-line span:not(:last-child)::after{content:"/";margin-left:8px}
+
+  .brand{display:flex;align-items:baseline;gap:16px}
+  .kicker-top{opacity:.85}
+
+  /* 표지와 같은 시스템: 영문 디스플레이 = Instrument Serif 이탤릭, 한글 = Pretendard, 라벨 = 조선굴림체 */
+  .case h3,.sub h3{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.035em;color:var(--ultra)}
+  .case h3 small,.sub h3 small{font-weight:600;color:var(--mute)}
+  figcaption.mono,.vstrip figcaption{text-transform:none}
+
+  /* 첫 화면 빛 */
+  .sweep{position:absolute;z-index:4;pointer-events:none;width:46vw;height:62vh;left:-30vw;top:16vh;border-radius:48% 52% 46% 54%/55% 45% 55% 45%;
+    background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(214,228,255,.25) 45%,rgba(255,255,255,0));filter:blur(28px);mix-blend-mode:soft-light;opacity:0;
+    animation:sweep 3.6s cubic-bezier(.45,.05,.3,1) .35s 1 forwards, wobble 1.2s ease-in-out .35s 3 alternate}
+  .sweep.s2{width:30vw;height:40vh;top:30vh;animation-delay:.75s,.75s;mix-blend-mode:overlay;background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0))}
+  @keyframes sweep{0%{opacity:0;transform:translateX(0)}15%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translateX(120vw)}}
+  @keyframes wobble{0%{border-radius:48% 52% 46% 54%/55% 45% 55% 45%;scale:1 1}100%{border-radius:58% 42% 56% 44%/42% 58% 42% 58%;scale:1.12 .9}}
+  .hero-body > *{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-body > *:nth-child(2){animation-delay:.08s}.hero-body > *:nth-child(3){animation-delay:.16s}.hero-body > *:nth-child(4){animation-delay:.24s}.hero-body > *:nth-child(5){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.sweep{display:none}.hero-body > *{animation:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:min(100vh,920px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;
+    background:linear-gradient(180deg,#A9C6EC 0%,#7FA0E6 28%,#3F5FDC 55%,var(--ultra) 72%,var(--deep) 100%)}
+  .hero > .wrap{width:100%;position:relative;z-index:3}
+  #people{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .hero > .wrap{pointer-events:none}.hero > .wrap a{pointer-events:auto}
+  .hero .halftone{width:560px;height:560px;right:-60px;top:110px;--s:12px;opacity:.35}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:30px 0}
+  .logo{font-weight:900;font-size:22px;letter-spacing:-.02em}
+  .topbar nav{display:flex;gap:26px}
+  .topbar nav a{opacity:.9}.topbar nav a:hover{opacity:1;text-decoration:underline}
+  .hero-body{padding-top:clamp(50px,12vh,140px);padding-bottom:50px;max-width:680px}
+  .kicker{opacity:.85;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5.4vw,70px);font-weight:900;line-height:1.14;letter-spacing:-.045em}
+  .lines{list-style:none;margin-top:44px}
+  .lines li{border-top:1.5px solid rgba(255,255,255,.9);padding:10px 2px;font-size:16.5px;font-weight:600}
+  .lines li:last-child{border-bottom:1.5px solid rgba(255,255,255,.9)}
+  .awards{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .awards span{border:1px solid rgba(255,255,255,.7);padding:5px 11px;font-size:12.5px;font-weight:600}
+  .hero-foot{display:flex;justify-content:space-between;padding-bottom:30px;opacity:.85}
+
+  /* SECTION */
+  section{padding:110px 0}
+  .sec-label{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:40px;gap:16px}
+  .sec-label h2{font-size:56px;line-height:1}
+  .sec-label .mono{color:var(--ultra);text-align:right}
+
+  /* CASE */
+  .case{padding:56px 0 80px;border-bottom:1.5px solid var(--line)}
+  .case:last-child{border-bottom:none}
+  .case-head{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:start}
+  .num{font-family:"Instrument Serif",serif;font-size:76px;line-height:.85;color:var(--ultra)}
+  .award{display:inline-block;color:var(--ultra);border:1.5px solid var(--ultra);padding:4px 10px;margin-bottom:14px}
+  .case h3{font-size:40px;font-weight:900;letter-spacing:-.035em;line-height:1.15}
+  .case h3 small{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--mute);margin-top:6px}
+  .meta{color:var(--mute);margin-top:12px;font-size:14.5px}
+  .meta b{color:var(--ink);font-weight:700}
+  .question{margin:34px 0 0 152px;padding:24px 28px;outline:1.5px dashed rgba(255,255,255,.75);outline-offset:-9px;background:linear-gradient(120deg,var(--ultra),#3F5FDC);color:#fff;position:relative;overflow:hidden}
+  .question .mono{opacity:.8;display:block;margin-bottom:6px}
+  .question p{font-size:20px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+  .body{margin-left:152px;margin-top:34px}
+  .rows{list-style:none;max-width:820px}
+  .rows li{display:grid;grid-template-columns:72px 1fr;gap:14px;border-top:1px solid var(--line);padding:12px 0;font-size:15.5px}
+  .rows li:last-child{border-bottom:1px solid var(--line)}
+  .rows b{color:var(--ultra)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+  .col h4{font-size:13px;font-family:"ChosunGu","Pretendard",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ultra);border-bottom:1.5px dashed var(--ultra);padding-bottom:8px;margin-bottom:12px}
+  .col ul{list-style:none}
+  .col li{padding:7px 0 7px 16px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+  .col li::before{content:"×";position:absolute;left:0;top:6px;color:var(--ultra);font-weight:900;font-size:13px}
+  .col li b{font-weight:700}
+  .quote{margin-top:30px;font-size:15px;color:var(--mute);border-left:3px solid var(--ultra);padding:4px 0 4px 16px}
+  .quote b{color:var(--ink)}
+  figure{margin-top:30px}
+  figure img{border:1px solid var(--line);background:#fff}
+  figcaption{margin-top:8px;color:var(--mute)}
+  .ba{display:grid;grid-template-columns:auto auto 1fr;gap:22px;align-items:center}
+  .ba .shot{width:200px}
+  .ba .arrow{font-family:"Instrument Serif",serif;font-size:42px;color:var(--ultra)}
+  .ba .shot img{border-radius:22px}
+  .ba table{border-collapse:collapse;font-size:14px;align-self:stretch}
+  .ba td,.ba th{border-top:1px solid var(--line);padding:9px 8px;vertical-align:top;text-align:left}
+  .ba th{font-weight:700;color:var(--ultra);white-space:nowrap}
+  .ba2{display:grid;grid-template-columns:200px 50px 200px 1fr;gap:20px;align-items:center;margin-top:34px}
+  .ba2 figure{margin:0}.ba2 img{border-radius:22px}
+  .ba2 .arrow{font-family:"Instrument Serif",serif;font-size:42px;color:var(--ultra);text-align:center}
+  .ba2 table{border-collapse:collapse;font-size:14px;margin-left:14px}
+  .ba2 td,.ba2 th{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+  .ba2 tr:last-child td,.ba2 tr:last-child th{border-bottom:1px solid var(--line)}
+  .ba2 th{font-weight:700;color:var(--ultra);white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .next{margin-top:34px;padding:20px 24px;border:1.5px dashed var(--ultra);background:rgba(28,56,208,.04)}
+  .next .mono{color:var(--ultra);display:block;margin-bottom:8px}
+  .next li{margin-left:18px;font-size:15px;padding:3px 0}
+  .placeholder{margin-top:30px;aspect-ratio:16/7;background:linear-gradient(160deg,var(--sky),var(--ultra) 75%);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+  .result{margin-top:26px;font-weight:700}
+  .result span{color:var(--ultra)}
+
+  /* SUB */
+  .subs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .sub{background:#fff;border:1.5px solid var(--line);padding:30px;outline:1.5px dashed rgba(28,56,208,.35);outline-offset:-10px}
+  .sub .num{font-size:52px}
+  .sub h3{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:10px;line-height:1.25}
+  .sub .meta{margin-top:6px}
+  .sub ul{list-style:none;margin-top:16px}
+  .sub li{border-top:1px solid var(--line);padding:9px 0;font-size:14.5px}
+  .sub figure{margin-top:18px}
+
+  /* VISUAL */
+  .visual{background:var(--ink);color:#fff}
+  .visual .sec-label{border-color:#fff}.visual .sec-label .mono{color:#B9D4EE}
+  .vstrip{display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}
+  .vstrip figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+  .vstrip img{height:380px;width:auto;border:none}
+  .vstrip figcaption{color:rgba(255,255,255,.65);font-size:12px}
+  .vnote{color:rgba(255,255,255,.7);margin-top:20px;max-width:620px;font-size:15px}
+
+  /* ARCHIVE */
+  .table{width:100%;border-collapse:collapse;background:#fff}
+  .table tr{border-top:1.5px solid var(--ink)}.table tr:last-child{border-bottom:1.5px solid var(--ink)}
+  .table td{padding:18px 12px;vertical-align:top}
+  .table td.t{font-size:20px;font-weight:800;letter-spacing:-.02em;width:30%}
+  .table td.k{width:18%;color:var(--ultra)}
+  .table td.d{color:var(--mute);font-size:15px}
+
+  /* ABOUT */
+  .about{color:#fff;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--deep) 0%,var(--ultra) 60%,#4D6EE0 100%)}
+  .about .wrap{position:relative;z-index:2}
+  .about .sec-label{border-color:#fff}.about .sec-label .mono{color:#fff;opacity:.8}
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px}
+  .about p{font-size:17.5px;line-height:1.85}
+  .interest{margin-top:28px;padding:18px 20px;border:1.5px solid rgba(255,255,255,.8)}
+  .interest .mono{opacity:.8;display:block;margin-bottom:6px}
+  .about .lines{margin-top:0}
+  .about .lines li{display:flex;justify-content:space-between;font-weight:500;font-size:15px}
+  .about .lines li span:last-child{opacity:.75}
+  .contact{display:flex;gap:28px;margin-top:36px}
+  .contact a{border-bottom:1.5px solid #fff;padding-bottom:2px;font-weight:700}
+  footer{background:var(--deep);color:rgba(255,255,255,.7);padding:26px 0}
+  footer .wrap{display:flex;justify-content:space-between}
+
+  @media (max-width:900px){
+    .topbar nav{display:none}
+    .case-head{grid-template-columns:1fr;gap:8px}
+    .question,.body{margin-left:0}
+    .cols,.grid2,.subs,.about-grid{grid-template-columns:1fr}
+    .ba2{grid-template-columns:1fr 30px 1fr}.ba2 table{grid-column:1/-1;margin-left:0}.ba2 .arrow{font-size:28px}
+    .hero-body{padding-bottom:230px}
+    .hint{right:auto;left:32px;bottom:60px}.hint .mono{display:none}
+    .hero-foot span:last-child{display:none}
+    .hero .halftone{width:380px;height:380px;right:-140px;top:auto;bottom:40px}
+    .hero h1{font-size:32px}
+    .sec-label h2{font-size:42px}
+    .case h3{font-size:32px}
+    .table td.k{display:none}
+    .vstrip img{height:300px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+
+  @font-face{font-family:'ChosunGu';src:url('fonts/chosungu-sub.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
+  .case h3 .en,.sub h3 .en{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.72em;opacity:.55;margin-left:.15em}
+  .award,.award .ko{font-family:"ChosunGu","Pretendard",sans-serif;letter-spacing:.02em}
+
+  .sub h3>.en:first-child{font-size:1.15em;opacity:1;margin-left:0}
+
+  /* info grid */
+  .info{margin:26px 0 0 152px;display:grid;grid-template-columns:repeat(5,auto);border-top:1.5px solid var(--ultra);border-bottom:1px solid var(--line)}
+  .info>div{padding:14px 18px 14px 0;margin-right:18px}
+  .info>div+div{border-left:1px dashed rgba(28,56,208,.35);padding-left:18px}
+  .info dt{font-size:11px;color:var(--ultra);margin-bottom:6px}
+  .info dd{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+  .info dd b{font-weight:700}
+  .info dd small{color:var(--mute);font-size:12.5px}
+  .info.sm{margin:14px 0 18px;grid-template-columns:1fr 1fr}
+  .info.sm>div{border-left:none!important;padding:10px 0 10px;margin:0;border-bottom:1px dashed rgba(28,56,208,.25)}
+  .info.sm>div:nth-child(even){padding-left:16px}
+  /* toggle */
+  .more-tg{display:flex;align-items:center;gap:14px;width:calc(100% - 152px);margin:30px 0 0 152px;background:none;border:0;padding:0;cursor:pointer;color:var(--ultra);font:inherit}
+  .more-tg.sm{width:100%;margin:18px 0 0}
+  .more-tg .ln{flex:1;height:0;border-top:1.5px dashed rgba(28,56,208,.45);transform-origin:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+  .more-tg .lab{font-size:12px;letter-spacing:.12em}
+  .more-tg .lab b{font-weight:400}
+  .more-tg .c,.more-tg[aria-expanded=true] .o{display:none}
+  .more-tg[aria-expanded=true] .c{display:inline}
+  .more-tg .cv{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ultra);display:grid;place-items:center;transition:transform .55s cubic-bezier(.3,1.5,.4,1),background .25s;position:relative}
+  .more-tg .cv::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--ultra);opacity:0;transform:scale(.8)}
+  .more-tg .cv svg{width:18px;height:18px;fill:none;stroke:var(--ultra);stroke-width:2;transition:stroke .25s}
+  .more-tg:hover .cv{background:var(--ultra)}
+  .more-tg:hover .cv svg{stroke:#fff}
+  .more-tg:hover .ln{border-color:var(--ultra)}
+  .more-tg:not([aria-expanded=true]) .cv{animation:nudge 2.4s ease-in-out infinite}
+  @keyframes nudge{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(4px)}90%{transform:translateY(0)}}
+  .more-tg[aria-expanded=true] .cv{transform:rotate(180deg);background:var(--ultra)}
+  .more-tg[aria-expanded=true] .cv svg{stroke:#fff}
+  .more-tg.pulse .cv::after{animation:ring .6s ease-out}
+  @keyframes ring{from{opacity:.7;transform:scale(.8)}to{opacity:0;transform:scale(1.5)}}
+  .more-tg[aria-expanded=true] .ln{transform:scaleX(.6)}
+  .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+  .more.open{grid-template-rows:1fr}
+  .more-in{overflow:hidden;min-height:0}
+  .more .body{margin-top:26px}
+  .more .body>*,.more-in>ul>li{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .more.open .body>*,.more.open .more-in>ul>li{opacity:1;transform:none}
+  .more-in>ul{margin-top:14px}
+  @media(max-width:760px){
+    .info{margin-left:0;grid-template-columns:1fr 1fr}
+    .info>div{border-left:none!important;padding:10px 0!important;margin:0;border-bottom:1px dashed rgba(28,56,208,.25)}
+    .info>div:last-child{grid-column:1/-1}
+    .more-tg{width:100%;margin-left:0}
+  }
+
+  .more-tg{justify-content:center}
+  .brief{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;border-top:1.5px solid var(--ultra);padding-top:20px}
+  .brief h4{font-size:11px;color:var(--ultra);font-weight:400;margin:0 0 10px;letter-spacing:.06em}
+  .brief p{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink)}
+  .brief ul{margin:0;padding:0;list-style:none}
+  .brief li{position:relative;padding:8px 0 8px 18px;border-bottom:1px dashed rgba(28,56,208,.25);font-size:14.5px;line-height:1.6}
+  .brief li::before{content:"×";position:absolute;left:0;top:8px;color:var(--ultra);font-size:12px}
+  .more .body>figure,.more .body>.ba2,.more .body>.placeholder{margin-top:30px}
+  .more .body .ba2{grid-template-columns:200px 50px 200px;justify-content:start}
+  .gh{display:inline-block;margin-top:22px;color:var(--ultra);border:1.5px solid var(--ultra);padding:8px 14px;font-size:12px;text-decoration:none;transition:background .2s,color .2s}
+  .gh:hover{background:var(--ultra);color:#fff}
+  @media(max-width:760px){.brief{grid-template-columns:1fr;gap:22px}}
+</style>
+</head>
+<body>
+
+<header class="hero grain">
+  <div class="halftone"></div>
+  <canvas id="people" aria-hidden="true"></canvas>
+  <div class="sweep"></div><div class="sweep s2"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><a href="#" class="logo">JEN</a><span class="mono kicker-top">Portfolio 2026</span></div>
+      <nav class="mono"><a href="#work">Work</a><a href="#visual">Visual</a><a href="#archive">Archive</a><a href="#about">About</a></nav>
+    </div>
+    <div class="hero-body">
+            <h1 class="name">Jieun Shin</h1>
+      <p class="statement">사람을 위한 설계, 사람과 기술을 연결합니다.</p>
+      <p class="major">부산대학교 정보컴퓨터공학부 인공지능전공 · 지능형AI로봇 복수전공</p>
+      <ul class="lines">
+        <li>UX·UI 디자인부터 프론트엔드, 백엔드까지 직접 만듭니다.</li>
+        <li>기술 앞에서 사람이 덜 헤매고, 덜 지치도록 만드는 일에 관심이 있습니다.</li>
+      </ul>
+      <p class="award-line"><span>AI Builder Sprint 최우수상</span><span>PNUAI 창의융합해커톤 장려상</span><span>Techweek 해커톤 2등</span><span>웨어러블 AI 엣지 컴퓨팅 2등</span></p>
+    </div>
+  </div>
+  <div class="wrap hero-foot mono"><span>Busan, Korea</span><span>Move · Click to meet someone — Scroll ↓</span></div>
+</header>
+
+<div class="seam"></div>
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-label"><h2 class="serif">Selected Work</h2><span class="mono">Humans × AI × Devices</span></div>
+
+    <!-- 01 이음 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="num">01</div>
+        <div>
+          <span class="award mono">AI Builder Sprint — <span class="ko">최우수상</span></span>
+          <h3 class="riso">이음 <span class="en">IEUM</span><small>어긋난 계획을, 다시 오늘에 잇다</small></h3>
+        </div>
+      </div>
+      <div class="question grain"><span class="mono">Question</span><p>AI가 사용자의 계획을 대신 바꿀 때, 실패감을 주지 않으면서 다시 시작하게 하려면 무엇을 어떻게 알려야 할까?</p></div>
+      <dl class="info"><div><dt class="mono">What</dt><dd>AI 동적 플래너 앱</dd></div><div><dt class="mono">When</dt><dd>2026.07 – 08</dd></div><div><dt class="mono">Team</dt><dd>4인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>UX 설계 · UI 디자인 · 프론트엔드 · 백엔드</b><br><small>재계획 엔진 · Solar 흐름</small></dd></div><div><dt class="mono">Stack</dt><dd>Figma · React Native · Expo · FastAPI · Supabase · Upstage Solar</dd></div></dl>
+      <button class="more-tg" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <div class="more"><div class="more-in">
+      <div class="body">
+        <div class="brief">
+          <div class="b-what"><h4 class="mono">Project</h4><p>계획이 어긋나도 하루를 놓지 않게 돕는 AI 플래너. 채팅으로 할 일을 말하면 AI가 항목으로 분석하고, 분기가 끝날 때마다 남은 7일의 계획을 자동으로 다시 배치한다.</p></div>
+          <div class="b-mine"><h4 class="mono">내가 한 것</h4><ul><li>와이어프레임 <b>8번 반복</b> (직접 제작), 캘린더·설정·공통 컴포넌트 디자인·구현</li><li>빨간 실패 대신 <b>노란 주의 톤</b> — 상태마다 표정이 다른 '눈깔이'로 비난하지 않는 UI</li><li><b>재계획 엔진</b> 구현 — 7일 배치, 분기별 가용 시간, 고정 일정 반영</li><li><b>Solar 자연어 분석 흐름</b>과 화면 모드 조회 API</li><li>화면 흐름·DB 구조 설계 (팀원과 공동)</li></ul></div>
+        </div>
+        <figure><img src="img/ieum_states.png" alt="재계획 로딩, 마감 임박 경고, 네트워크 오류 화면"><figcaption class="mono">재계획 중 · 마감 임박 · 오류 — 상태마다 표정이 다른 '눈깔이'</figcaption></figure>
+        <a class="gh mono" href="https://github.com/jennishin/AI-Builder-Sprint" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      </div></div>
+    </article>
+
+    <!-- 02 서로서가 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="num">02</div>
+        <div>
+          <span class="award mono">PNUAI <span class="ko">창의융합해커톤 — 장려상</span></span>
+          <h3 class="riso">서로서가<small>책으로 이어지는 우리</small></h3>
+        </div>
+      </div>
+      <div class="question grain"><span class="mono">Question</span><p>책에 관심만 있는 사람을 실제 독서로 이어지게 하려면, 흩어진 기능이 아니라 어떤 흐름이 필요할까?</p></div>
+      <dl class="info"><div><dt class="mono">What</dt><dd>캠퍼스 책 나눔 + AI 독서 가이드 (Android)</dd></div><div><dt class="mono">When</dt><dd>2026.05 – 08</dd></div><div><dt class="mono">Team</dt><dd>4인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>UX 재설계 · UI 디자인 · 브랜딩 · 발표 디자인</b><br><small>프론트엔드 일부</small></dd></div><div><dt class="mono">Stack</dt><dd>Figma · Figma Make · React Native</dd></div></dl>
+      <button class="more-tg" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <div class="more"><div class="more-in">
+      <div class="body">
+        <div class="brief">
+          <div class="b-what"><h4 class="mono">Project</h4><p>캠퍼스 학생끼리 책을 빌려주고, AI가 독서를 돕고, 기록이 남는 Android 서비스. 탐색 → 대여 → 독서 → AI 지원 → 기록이 하나의 흐름으로 이어진다.</p></div>
+          <div class="b-mine"><h4 class="mono">내가 한 것</h4><ul><li>원래 UI만 맡았지만, 중간보고 뒤 <b>2주 동안 UX부터 다시 설계</b></li><li>손그림 화면 흐름 → Figma 화면 60여 개</li><li>홈을 모임 카드에서 빌린 책·읽는 책이 꽂힌 <b>책장</b>으로, 채팅 속 <b>약속 잡기 카드</b></li><li>라임 그린 브랜딩 · 포스터 · 발표 디자인, 프론트엔드 일부</li></ul></div>
+        </div>
+        <div class="ba2"><figure><img src="img/srsg_before_home.png" alt="중간보고 홈 화면"><figcaption class="mono">중간보고 — 모임 중심 홈</figcaption></figure><span class="arrow">→</span><figure><img src="img/srsg_after_home.png" alt="최종 책장 홈 화면"><figcaption class="mono">최종 — 책장 홈</figcaption></figure></div>
+        <a class="gh mono" href="https://github.com/jennishin/seoroseoga" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      </div></div>
+    </article>
+
+    <!-- 03 웨어러블 -->
+    <article class="case">
+      <div class="case-head">
+        <div class="num">03</div>
+        <div>
+          <span class="award mono"><span class="ko">교내 비교과 프로그램 — 2등</span></span>
+          <h3 class="riso">웨어러블 AI 엣지 컴퓨팅<small>손목 위의 운동 코치</small></h3>
+        </div>
+      </div>
+      <div class="question grain"><span class="mono">Question</span><p>운동 중인 사람은 손목 위 작은 원형 화면에서, 무엇을 얼마나 짧은 시간 안에 읽을 수 있어야 할까?</p></div>
+      <dl class="info"><div><dt class="mono">What</dt><dd>스마트워치형 웨어러블</dd></div><div><dt class="mono">When</dt><dd>2026.08 – 09</dd></div><div><dt class="mono">Team</dt><dd>5인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>PM · 운동 동작 분류</b></dd></div><div><dt class="mono">Stack</dt><dd>Seeed XIAO ESP32S3 · Round Display · Edge Impulse · Arduino · LVGL</dd></div></dl>
+      <button class="more-tg" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <div class="more"><div class="more-in">
+      <div class="body">
+        <div class="brief">
+          <div class="b-what"><h4 class="mono">Project</h4><p>ESP32S3 원형 디스플레이로 만든 손목 위 운동 코치. 운동 동작 분류, 타이머·스톱워치·만보기, 프레젠테이션 리모컨 기능을 담았다.</p></div>
+          <div class="b-mine"><h4 class="mono">내가 한 것</h4><ul><li><b>PM</b> — 기획, 기능 범위와 역할 분담, 진행 관리</li><li><b>운동 동작 분류</b> — 자이로 센서값을 Edge Impulse로 학습시켜 원형 화면에 운동 보조 화면으로 표시</li><li>카메라 화상 회의는 배선에 접지가 없다고 판단해 범위에서 제외</li><li>한글 경로로 생긴 ESP32 빌드 오류의 원인을 찾아 해결</li></ul></div>
+        </div>
+        <div class="placeholder grain"><span class="mono">[ 기기 착용 사진 · 분류 화면 · 시연 영상 ]</span></div>
+      </div>
+      </div></div>
+    </article>
+
+    <!-- SUB -->
+    <div class="subs" style="margin-top:40px">
+      <article class="sub">
+        <div class="num">04</div>
+        <h3>일기예보<br><small style="font-size:16px;color:var(--mute);font-weight:600">교환일기 앱 — 그룹 기능</small></h3>
+        <dl class="info sm"><div><dt class="mono">What</dt><dd>교환일기 Android 앱</dd></div><div><dt class="mono">When</dt><dd>2025 2학기 · UNTOC</dd></div><div><dt class="mono">Team</dt><dd>9인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>UX · UI · 프론트엔드</b></dd></div></dl>
+        <figure><img src="img/kyo_group.png" alt="그룹 기능 화면"></figure>
+        <button class="more-tg sm" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="more"><div class="more-in">
+        <ul>
+          <li>그룹끼리 일기를 주고받고, 모르는 누군가의 일기가 <b>'유리병'</b>에 담겨 떠내려오는 앱</li>
+          <li>내가 만든 것: 내 그룹 · 둘러보기 · 가입 · 그룹 생성 + 되묻기 · 그룹 내부(책장 모양 일기장) · 이전 일기</li>
+          <li>손그림으로 흐름을 먼저 그리고, 되돌리기 어려운 행동에는 "되묻기" 화면을 둠</li>
+        </ul>
+        </div></div>
+      </article>
+      <article class="sub">
+        <div class="num">05</div>
+        <h3><span class="en">Techweek Robot</span><br><small style="font-size:16px;color:var(--mute);font-weight:600">지도 없는 공간을 스스로 탐색하는 로봇</small></h3>
+        <dl class="info sm"><div><dt class="mono">What</dt><dd>Webots 자율 탐색 로봇 · 해커톤 2등</dd></div><div><dt class="mono">When</dt><dd>2026.09</dd></div><div><dt class="mono">Team</dt><dd>4인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>Planning — A* · Frontier</b></dd></div></dl>
+        <div class="placeholder grain" style="aspect-ratio:16/9"><span class="mono">[ Webots 탐색 시연 GIF ]</span></div>
+        <button class="more-tg sm" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="more"><div class="more-in">
+        <ul>
+          <li>Webots 아파트 환경의 TurtleBot3 — 점유 격자 위 <b>A* 경로 탐색 + Frontier 탐색</b> 담당</li>
+          <li>통합 지원: 경로 추종, 엔코더 입력, 장애물 회피·컨트롤러 연결</li>
+          <li>디버깅: Frontier 근처 무한 반복, LiDAR 무반사 광선 처리, 장애물 여유 거리</li>
+          <li><a href="https://github.com/jennishin/techweek_robot" target="_blank" style="color:var(--ultra);font-weight:700">GitHub ↗</a></li>
+        </ul>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISUAL ================= -->
+<div class="seam"></div>
+<section id="visual" class="visual">
+  <div class="wrap">
+    <div class="sec-label"><h2 class="serif">Visual Work</h2><span class="mono">정보컴퓨터공학부 학생회 디자인팀</span></div>
+    <div class="vstrip">
+      <figure><img src="img/visual/10_techweek_keyvisual.jpg" alt="테크위크 스티커"><figcaption class="mono">Techweek 스티커</figcaption></figure>
+      <figure><img src="img/visual/07_techweek_sticker.jpg" alt="테크위크 스티커"><figcaption class="mono">Techweek 스티커</figcaption></figure>
+      <figure><img src="img/visual/09_techweek_map.jpg" alt="부스 배치도"><figcaption class="mono">부스 배치도</figcaption></figure>
+      <figure><img src="img/visual/08_techweek_info.jpg" alt="행사 안내"><figcaption class="mono">행사 안내</figcaption></figure>
+      <figure><img src="img/visual/02_freshman_ot.jpg" alt="신입생 오리엔테이션 포스터"><figcaption class="mono">신입생 OT</figcaption></figure>
+      <figure><img src="img/visual/06_signal_cover.jpg" alt="정컴시그널 커버"><figcaption class="mono">정컴시그널</figcaption></figure>
+      <figure><img src="img/visual/05_signal_info.jpg" alt="정컴시그널 안내"><figcaption class="mono">정컴시그널 안내</figcaption></figure>
+      <figure><img src="img/visual/04_signal_mission.jpg" alt="정컴시그널 미션"><figcaption class="mono">정컴시그널 미션</figcaption></figure>
+      <figure><img src="img/visual/01_midterm_snack.jpg" alt="중간고사 간식행사"><figcaption class="mono">중간고사 간식행사</figcaption></figure>
+      <figure><img src="img/visual/03_saenaegi_rec.jpg" alt="새내기 배움터"><figcaption class="mono">새내기 배움터</figcaption></figure>
+    </div>
+    <p class="vnote">행사 홍보물, 굿즈, 안내물. 정보를 한눈에 읽히게 정리하는 일 — 부스 배치도처럼 공간 정보를 구조화하는 작업을 좋아합니다.</p>
+  </div>
+</section>
+
+<!-- ================= ARCHIVE ================= -->
+<div class="seam"></div>
+<section id="archive">
+  <div class="wrap">
+    <div class="sec-label"><h2 class="serif">Archive</h2><span class="mono">Game · Data · Hardware</span></div>
+    <table class="table">
+      <tr><td class="t">Unity 멀티플레이 협동 게임 <span class="mono" style="color:var(--mute)">(가칭)</span></td><td class="k mono">Game · 진행 중</td><td class="d">인형 세계 협동 추리 게임. 아트팀 — 환경 에셋, Blender 파이프라인, 기획·회의록. 최종 발표 2027.01 예정</td></tr>
+      <tr><td class="t">Unity 공포 미니게임</td><td class="k mono">Game · 개인</td><td class="d">백룸풍 공간에서 이상현상을 찾는 30분 분량의 공포 게임 기획·제작</td></tr>
+      <tr><td class="t">데이터+AI 크리에이터 캠프</td><td class="k mono">Data · NIA</td><td class="d">신고 통화 음성 성별 분류 — 데이터 정합성 분석, 발화 구간 전처리, Wav2Vec2 베이스라인</td></tr>
+      <tr><td class="t">PARA 전장팀</td><td class="k mono">Hardware · 동아리</td><td class="d">교내 자작자동차 중앙 학술 동아리. ECT 데이터 로깅 실습 (Monolith v2)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<div class="seam"></div>
+<section id="about" class="about grain">
+  <div class="wrap">
+    <div class="sec-label"><h2 class="serif">About</h2><span class="mono">JEN · 신지은</span></div>
+    <div class="about-grid">
+      <div>
+        <p>원래 눈에 보이는 것을 그리고 디자인하는 걸 좋아했습니다. 지금은 서비스의 흐름과 상태를 설계하고, 그것을 화면과 인터랙션으로 보여주는 일을 합니다. 디자인부터 프론트엔드, 백엔드, 알고리즘까지 필요한 자리에서 만들어 왔습니다.</p>
+        <div class="interest"><span class="mono">Interest</span>AI가 사람의 계획과 선택을 바꿀 때, 그 판단을 어떻게 보여줘야 사람이 믿고 따를 수 있는지에 관심을 두고 있습니다.</div>
+        <div class="contact"><a href="mailto:jinny1235@pusan.ac.kr">jinny1235@pusan.ac.kr</a><a href="https://github.com/jennishin" target="_blank">GitHub</a></div>
+      </div>
+      <ul class="lines">
+        <li><span>부산대학교 정보컴퓨터공학부</span><span>인공지능전공</span></li>
+        <li><span>복수전공</span><span>지능형AI로봇</span></li>
+        <li><span>AI Builder Sprint</span><span>최우수상</span></li>
+        <li><span>Techweek 해커톤</span><span>2등</span></li>
+        <li><span>웨어러블 AI 엣지 컴퓨팅</span><span>2등</span></li>
+        <li><span>PNUAI 창의융합해커톤</span><span>장려상</span></li>
+        <li><span>TOEIC</span><span>950</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap mono"><span>© 2026 JEN</span><span>Shin Jieun</span></div></footer>
+
+<script>{document.querySelectorAll('.seam').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)s.classList.add('in')}),{threshold:.6}).observe(s));}</script>
+<script>
+{
+  const hero=document.querySelector('.hero'), cv=document.getElementById('people'), ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,DPR,step,people=[],fog=[],mouse={x:-999,y:-999,on:false},t=0,added=0;
+
+  // 사람 실루엣 — 관절 좌표(키=100 기준)로 그린 뒤 점 격자로 찍음
+  const POSE={
+    walkR:{lean:3,la:[[-9,20],[-6,35],[-1,47]],ra:[[9,20],[14,33],[19,43]],ll:[[-4,50],[-10,72],[-17,93]],rl:[[4,50],[8,72],[7,95]]},
+    holdR:{lean:2,la:[[-9,20],[-12,34],[-11,47]],ra:[[9,20],[15,33],[22,44]],ll:[[-4,50],[-8,72],[-12,94]],rl:[[4,50],[7,72],[8,95]]},
+    holdL:{lean:2,la:[[-9,20],[-15,33],[-22,44]],ra:[[9,20],[13,34],[15,46]],ll:[[-4,50],[-1,72],[-4,95]],rl:[[4,50],[10,71],[15,92]]},
+    point:{lean:0,la:[[-9,20],[-11,35],[-10,48]],ra:[[9,20],[20,24],[33,26]],ll:[[-4,50],[-5,72],[-6,95]],rl:[[4,50],[5,72],[7,95]]},
+    stand:{lean:-1,la:[[-9.5,20],[-14,33],[-9.5,45]],ra:[[9.5,20],[12.5,35],[12.8,48.5]],ll:[[-4,50],[-4.4,72.5],[-3.6,95]],rl:[[4,50],[7.2,71.5],[6.4,94]]}
+  };
+  function draw(g,P,u){
+    g.save(); g.transform(1,0,-P.lean/100,1,0,0);
+    g.lineCap='round';g.lineJoin='round';g.fillStyle=g.strokeStyle='#000';
+    g.beginPath();g.ellipse(P.lean*.08*u,7.2*u,5.6*u,6.3*u,0,0,7);g.fill();
+    g.lineWidth=4.2*u;g.beginPath();g.moveTo(0,12*u);g.lineTo(0,18*u);g.stroke();
+    g.beginPath();g.moveTo(-3*u,16.5*u);g.quadraticCurveTo(-9.5*u,17*u,-10*u,21*u);g.quadraticCurveTo(-8.5*u,31*u,-6.8*u,38*u);g.quadraticCurveTo(-8.4*u,45*u,-8*u,52*u);
+    g.lineTo(8*u,52*u);g.quadraticCurveTo(8.4*u,45*u,6.8*u,38*u);g.quadraticCurveTo(8.5*u,31*u,10*u,21*u);g.quadraticCurveTo(9.5*u,17*u,3*u,16.5*u);g.closePath();g.fill();
+    const seg=(a,b,w0,w1)=>{for(let i=0;i<6;i++){const f0=i/6,f1=(i+1)/6;g.lineWidth=(w0+(w1-w0)*f0)*u;g.beginPath();g.moveTo((a[0]+(b[0]-a[0])*f0)*u,(a[1]+(b[1]-a[1])*f0)*u);g.lineTo((a[0]+(b[0]-a[0])*f1)*u,(a[1]+(b[1]-a[1])*f1)*u);g.stroke();}};
+    for(const L of [P.ll,P.rl]){seg(L[0],L[1],8,5.6);seg(L[1],L[2],5.6,4);g.lineWidth=3.6*u;g.beginPath();g.moveTo(L[2][0]*u,L[2][1]*u);g.lineTo((L[2][0]+(L[2][0]<0?-3.5:3.5))*u,(L[2][1]+1)*u);g.stroke();}
+    for(const A of [P.la,P.ra]){seg(A[0],A[1],4.8,4);seg(A[1],A[2],4,3);g.beginPath();g.arc(A[2][0]*u,A[2][1]*u,2.2*u,0,7);g.fill();}
+    g.restore();
+  }
+  // 한 사람 또는 손잡은 두 사람을 하나의 묶음으로
+  function makeGroup(parts,cx,feetY,h,from){
+    const u=h/100, w=Math.ceil(h*1.3), oc=document.createElement('canvas'); oc.width=w; oc.height=Math.ceil(h*1.05);
+    const g=oc.getContext('2d'); const hands=[];
+    for(const [pose,dx] of parts){g.save();g.translate(w/2+dx*u,h*.02);draw(g,POSE[pose],u);g.restore();
+      const P=POSE[pose];hands.push({x:cx+dx*u+P.ra[2][0]*u,y:feetY-h+h*.02+P.ra[2][1]*u,head:{x:cx+dx*u,y:feetY-h+7.5*u}});}
+    const d=g.getImageData(0,0,oc.width,oc.height).data, ox=cx-w/2, oy=feetY-h, pts=[];
+    const gx0=Math.ceil(ox/step)*step, gy0=Math.ceil(oy/step)*step;     // 화면 전체가 같은 점 격자를 공유
+    for(let y=gy0;y<oy+oc.height;y+=step)for(let x=gx0;x<ox+w;x+=step){const lx=(x-ox)|0,ly=(y-oy)|0;
+      if(d[(ly*oc.width+lx)*4+3]>110)pts.push({hx:x,hy:y,x:from?from.x+(Math.random()-.5)*150:x,y:from?from.y+(Math.random()-.5)*150:y,vx:0,vy:0});}
+    const pointer=parts.find(p=>p[0]==='point');
+    const tip=pointer?{x:cx+pointer[1]*u+35*u,y:feetY-h+h*.02+26*u}:null;
+    return {pts,cx,cy:feetY-h*.9,h,tip,heads:hands.map(x=>x.head),alpha:from?0:1,added:!!from,lift:0};
+  }
+  function layout(){
+    DPR=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    const m=W<900; step=m?5:Math.round(Math.max(6,Math.min(8,W/170)));
+    people=m
+      ?[makeGroup([['stand',0]],W*.22,H-56,110),makeGroup([['walkR',0]],W*.5,H-90,70),makeGroup([['point',0]],W*.76,H-66,96)]
+      :[makeGroup([['stand',0]],W*.8,H*.9,H*.4),                     // 서 있는 사람 (앞)
+        makeGroup([['point',0]],W*.93,H*.62,H*.24),                    // 손을 뻗는 사람 (뒤)
+        makeGroup([['walkR',0]],W*.655,H*.52,H*.15)];                  // 걸어가는 사람 (멀리)
+    fog=[];added=0;
+  }
+  function chain(a,b,al,gap){ // 점으로 이어지는 선
+    const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(2,Math.floor(d/gap));ctx.fillStyle=`rgba(255,255,255,${al})`;ctx.beginPath();
+    for(let i=0;i<=n;i++){const f=i/n,x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f+Math.sin(f*Math.PI)*10;ctx.moveTo(x+1.6,y);ctx.arc(x,y,1.6,0,6.283)}ctx.fill();}
+  function anchor(p){return p.tip||{x:p.heads[0].x,y:p.heads[0].y-p.h*.12}}
+  function puff(x,y){for(let i=0;i<50;i++){const a=Math.random()*6.283,s=Math.random()*1.5+.2;fog.push({x:x+(Math.random()-.5)*20,y:y+(Math.random()-.5)*20,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.6-.12,r:Math.random()*18+10,life:0,max:120+Math.random()*60,dust:Math.random()<.5})}}
+  function drawFog(){fog=fog.filter(f=>f.life<f.max);for(const f of fog){f.life++;f.x+=f.vx;f.y+=f.vy;f.vx*=.97;f.vy*=.97;if(!f.dust)f.r+=.35;const k=1-f.life/f.max;
+    if(f.dust){ctx.fillStyle=`rgba(255,255,255,${.75*k})`;ctx.beginPath();ctx.arc(f.x,f.y,1.1,0,7);ctx.fill();}
+    else{const gr=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);gr.addColorStop(0,`rgba(225,236,255,${.2*k})`);gr.addColorStop(1,'rgba(225,236,255,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();}}}
+  function frame(){
+    t++;ctx.clearRect(0,0,W,H);drawFog();
+    const R=W<900?45:85;
+    // 묶음끼리 점선으로 연결 (가까운 쪽으로)
+    people.forEach((p,i)=>{let best=null,bd=1e9;people.forEach((q,j)=>{if(i===j)return;const d=Math.hypot(p.cx-q.cx,p.cy-q.cy);if(d<bd){bd=d;best=q}});
+      if(best&&(p.tip||i<people.indexOf(best)))chain(anchor(p),{x:best.heads[best.heads.length-1].x,y:best.heads[best.heads.length-1].y-best.h*.12},.45*Math.min(p.alpha,best.alpha),step*1.4)});
+    if(mouse.on){const n=people.map(p=>({p,d:Math.hypot(p.cx-mouse.x,p.cy-mouse.y)})).sort((a,b)=>a.d-b.d)[0];if(n)chain(anchor(n.p),mouse,.9,step*1.2);
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mouse.x,mouse.y,3.5,0,7);ctx.fill();}
+    const r=step*.38;
+    for(const p of people){p.alpha=Math.min(1,p.alpha+.015);const kk=p.added&&p.alpha<1?.025:.08;
+      for(const q of p.pts){if(!reduce){const dx=q.x-mouse.x,dy=q.y-mouse.y,dd=Math.hypot(dx,dy)||1;if(mouse.on&&dd<R){const f=(1-dd/R)*1.8;q.vx+=dx/dd*f;q.vy+=dy/dd*f}
+        q.vx+=(q.hx-q.x)*kk;q.vy+=(q.hy-q.y)*kk;q.vx*=.8;q.vy*=.8;q.x+=q.vx;q.y+=q.vy}else{q.x=q.hx;q.y=q.hy}}
+      ctx.globalAlpha=p.alpha;
+      for(const [col,dx,dy] of [['rgba(160,200,255,.5)',1.4,1.2],['#fff',0,0]]){ctx.fillStyle=col;ctx.beginPath();for(const q of p.pts){ctx.moveTo(q.x+dx+r,q.y+dy);ctx.arc(q.x+dx,q.y+dy,r,0,6.283)}ctx.fill();}
+      ctx.globalAlpha=1;}
+    requestAnimationFrame(frame);
+  }
+  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top;mouse.on=true});
+  hero.addEventListener('pointerleave',()=>{mouse.on=false;mouse.x=mouse.y=-999});
+  hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const b=hero.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;puff(x,y);
+    const m=W<900,h=(m?60:H*.14)+(y/H)*(m?40:H*.2),opts=[[['walkR',0]],[['point',0]],[['stand',0]]];
+    people.push(makeGroup(opts[added%3],x,y+h*.5,h,{x,y}));added++;
+    const ex=people.filter(p=>p.added);if(ex.length>5)people.splice(people.indexOf(ex[0]),1)});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+  layout();frame();
+}
+</script>
+
+
+
+
+
+<script>
+document.querySelectorAll('.more-tg').forEach(function(b){
+  var box=b.nextElementSibling;
+  b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')!=='true';
+    b.setAttribute('aria-expanded',open);box.classList.toggle('open',open);
+    b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
+    var items=box.querySelectorAll('.body>*, .more-in>ul>li');
+    items.forEach(function(el,i){el.style.transitionDelay=open?(120+i*70)+'ms':'0ms'});
+    if(!open){var t=b.closest('article');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
