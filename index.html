@@ -271,6 +271,11 @@
   .gh{display:inline-block;margin-top:22px;color:var(--ultra);border:1.5px solid var(--ultra);padding:8px 14px;font-size:12px;text-decoration:none;transition:background .2s,color .2s}
   .gh:hover{background:var(--ultra);color:#fff}
   @media(max-width:760px){.brief{grid-template-columns:1fr;gap:22px}}
+  .subs>article:only-child{grid-column:1/-1}
+  .subs>article:only-child .info.sm{grid-template-columns:repeat(4,1fr)}
+  .subs>article:only-child .info.sm>div{padding-left:0}
+  .subs>article:only-child .placeholder{aspect-ratio:3/1!important}
+  @media(max-width:760px){.subs>article:only-child .info.sm{grid-template-columns:1fr 1fr}.subs>article:only-child .placeholder{aspect-ratio:16/9!important}}
 </style>
 </head>
 <body>
@@ -379,20 +384,6 @@
     <div class="subs" style="margin-top:40px">
       <article class="sub">
         <div class="num">04</div>
-        <h3>일기예보<br><small style="font-size:16px;color:var(--mute);font-weight:600">교환일기 앱 — 그룹 기능</small></h3>
-        <dl class="info sm"><div><dt class="mono">What</dt><dd>교환일기 Android 앱</dd></div><div><dt class="mono">When</dt><dd>2025 2학기 · UNTOC</dd></div><div><dt class="mono">Team</dt><dd>9인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>UX · UI · 프론트엔드</b></dd></div></dl>
-        <figure><img src="img/kyo_group.png" alt="그룹 기능 화면"></figure>
-        <button class="more-tg sm" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="more"><div class="more-in">
-        <ul>
-          <li>그룹끼리 일기를 주고받고, 모르는 누군가의 일기가 <b>'유리병'</b>에 담겨 떠내려오는 앱</li>
-          <li>내가 만든 것: 내 그룹 · 둘러보기 · 가입 · 그룹 생성 + 되묻기 · 그룹 내부(책장 모양 일기장) · 이전 일기</li>
-          <li>손그림으로 흐름을 먼저 그리고, 되돌리기 어려운 행동에는 "되묻기" 화면을 둠</li>
-        </ul>
-        </div></div>
-      </article>
-      <article class="sub">
-        <div class="num">05</div>
         <h3><span class="en">Techweek Robot</span><br><small style="font-size:16px;color:var(--mute);font-weight:600">지도 없는 공간을 스스로 탐색하는 로봇</small></h3>
         <dl class="info sm"><div><dt class="mono">What</dt><dd>Webots 자율 탐색 로봇 · 해커톤 2등</dd></div><div><dt class="mono">When</dt><dd>2026.09</dd></div><div><dt class="mono">Team</dt><dd>4인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>Planning — A* · Frontier</b></dd></div></dl>
         <div class="placeholder grain" style="aspect-ratio:16/9"><span class="mono">[ Webots 탐색 시연 GIF ]</span></div>
