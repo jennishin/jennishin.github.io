@@ -7,7 +7,7 @@
 <meta name="description" content="사람이 쓰는 AI와 기기를, 구조부터 설계하고 보이게 만듭니다. 신지은(JEN) 포트폴리오.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ultra:#1C38D0; --deep:#1428A8; --sky:#B9D4EE;
@@ -19,7 +19,7 @@
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
   .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
-  .mono{font-family:"ChosunGu","Pretendard","Noto Sans KR",sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .mono{font-family:"IBM Plex Mono","Pretendard","Noto Sans KR",sans-serif;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
   .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.14;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -38,13 +38,14 @@
     background:repeating-linear-gradient(90deg,var(--ultra) 0 14px,transparent 14px 24px);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.6,.1,.2,1)}
   .seam.in::before{transform:scaleX(1)}
   .hint{position:absolute;z-index:4;right:32px;bottom:64px;display:flex;gap:12px;align-items:center;color:#fff;opacity:.9}
-  .hint button{font-family:"ChosunGu","Pretendard",sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.8);padding:7px 12px;cursor:pointer;min-height:34px}
+  .hint button{font-family:"IBM Plex Mono","Pretendard",sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.8);padding:7px 12px;cursor:pointer;min-height:34px}
   .hint button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
-  .hero h1.name{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,9vw,128px);line-height:.95;letter-spacing:-.02em;margin-left:.02em;text-shadow:none;opacity:.92}
+  .hero h1.name{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(64px,9vw,128px);line-height:.95;letter-spacing:-.02em;margin-left:.12em;text-shadow:none;opacity:.92}
   .statement{margin-top:28px;font-size:clamp(20px,2.2vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.4}
   .major{margin-top:10px;font-size:14px;opacity:.85}
-  .hero .lines{margin-top:30px;max-width:640px}
+  .hero .lines{margin-top:clamp(56px,17vh,220px);max-width:640px}
+  @media(max-width:760px){.hero .lines{margin-top:56px}}
   .award-line{margin-top:24px;font-family:"Hahmlet",serif;font-weight:300;font-size:13.5px;line-height:1.9;opacity:.85;letter-spacing:-.01em;max-width:640px;display:flex;flex-wrap:wrap;column-gap:6px}
   .award-line span{white-space:nowrap}.award-line span:not(:last-child)::after{content:"/";margin-left:8px}
 
@@ -83,11 +84,11 @@
   .kicker{opacity:.85;margin-bottom:18px}
   .hero h1{font-size:clamp(36px,5.4vw,70px);font-weight:900;line-height:1.14;letter-spacing:-.045em}
   .lines{list-style:none;margin-top:44px}
-  .lines li{border-top:1.5px solid rgba(255,255,255,.9);padding:10px 2px;font-size:16.5px;font-weight:600}
+  .lines li{border-top:1.5px solid rgba(255,255,255,.9);padding:10px 0;font-size:16.5px;font-weight:600}
   .lines li:last-child{border-bottom:1.5px solid rgba(255,255,255,.9)}
   .awards{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
   .awards span{border:1px solid rgba(255,255,255,.7);padding:5px 11px;font-size:12.5px;font-weight:600}
-  .hero-foot{display:flex;justify-content:space-between;padding-bottom:30px;opacity:.85}
+  .hero-foot{display:flex;justify-content:flex-end;padding-bottom:30px;opacity:.85}
 
   /* SECTION */
   section{padding:110px 0}
@@ -114,7 +115,7 @@
   .rows li:last-child{border-bottom:1px solid var(--line)}
   .rows b{color:var(--ultra)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
-  .col h4{font-size:13px;font-family:"ChosunGu","Pretendard",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ultra);border-bottom:1.5px dashed var(--ultra);padding-bottom:8px;margin-bottom:12px}
+  .col h4{font-size:13px;font-family:"IBM Plex Mono","Pretendard",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ultra);border-bottom:1.5px dashed var(--ultra);padding-bottom:8px;margin-bottom:12px}
   .col ul{list-style:none}
   .col li{padding:7px 0 7px 16px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
   .col li::before{content:"×";position:absolute;left:0;top:6px;color:var(--ultra);font-weight:900;font-size:13px}
@@ -197,7 +198,7 @@
     .ba2{grid-template-columns:1fr 30px 1fr}.ba2 table{grid-column:1/-1;margin-left:0}.ba2 .arrow{font-size:28px}
     .hero-body{padding-bottom:230px}
     .hint{right:auto;left:32px;bottom:60px}.hint .mono{display:none}
-    .hero-foot span:last-child{display:none}
+    .hero-foot span{display:none}
     .hero .halftone{width:380px;height:380px;right:-140px;top:auto;bottom:40px}
     .hero h1{font-size:32px}
     .sec-label h2{font-size:42px}
@@ -206,10 +207,8 @@
     .vstrip img{height:300px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
-
-  @font-face{font-family:'ChosunGu';src:url('fonts/chosungu-sub.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap}
   .case h3 .en,.sub h3 .en{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.72em;opacity:.55;margin-left:.15em}
-  .award,.award .ko{font-family:"ChosunGu","Pretendard",sans-serif;letter-spacing:.02em}
+  .award,.award .ko{font-family:"IBM Plex Mono","Pretendard",sans-serif;letter-spacing:.02em}
 
   .sub h3>.en:first-child{font-size:1.15em;opacity:1;margin-left:0}
 
@@ -277,6 +276,183 @@
   .subs>article:only-child .info.sm>div{padding-left:0}
   .subs>article:only-child .placeholder{aspect-ratio:3/1!important}
   @media(max-width:760px){.subs>article:only-child .info.sm{grid-template-columns:1fr 1fr}.subs>article:only-child .placeholder{aspect-ratio:16/9!important}}
+
+  /* hero grid balance */
+  .hero{--hb:clamp(56px,8vh,88px)}
+  .hero > .wrap:not(.hero-foot){flex:1;display:flex;flex-direction:column}
+  .hero-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;max-width:none;width:min(100%,calc((100% - 11*24px)/12*7 + 6*24px));padding-top:clamp(56px,13vh,150px);padding-bottom:var(--hb)}
+  .hero-body > *{width:100%}
+  .hero .statement{margin-top:32px}
+  .hero .major{margin-top:12px}
+  .hero .lines{margin-top:auto;padding-top:48px;max-width:none}
+  .hero .award-line{margin-top:20px;max-width:none;column-gap:4px;letter-spacing:-.02em}
+  .hero .award-line span:not(:last-child)::after{margin-left:6px}
+  .hero > .hero-foot{position:absolute;left:0;right:0;bottom:var(--hb);padding-bottom:0;z-index:3;align-items:flex-end;line-height:1.9}
+  @media(max-width:900px){.hero-body{width:100%;padding-bottom:230px}.hero .lines{margin-top:56px;padding-top:0}}
+
+  /* IEUM mockups */
+  .mock-stage,.flow-row .phone{z-index:101}
+  .mock-stage{position:relative;isolation:isolate;margin:40px 0 0 152px;height:520px;overflow:hidden;border-radius:2px;
+    background:radial-gradient(70% 60% at 50% 105%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+      linear-gradient(160deg,#A93FE3 0%,#C873FF 38%,#E4B3FF 74%,#F3E2FF 100%)}
+  .mock-logo{position:absolute;left:32px;top:28px;z-index:4;display:flex;align-items:center;gap:12px;color:#fff}
+  .mock-logo img{width:46px;height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(120,30,180,.25))}
+  .mock-logo span{font-family:"Pretendard",sans-serif;font-size:13px;font-weight:600;letter-spacing:-.01em;opacity:.95;line-height:1.35}
+  .mock-stage .mtag{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;font-family:"Pretendard",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:-.02em;color:#8A2BC9;background:rgba(255,255,255,.92);padding:9px 15px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(120,30,180,.45);opacity:0;transform:translateY(8px);transition:opacity .5s ease .7s,transform .5s ease .7s}
+  .mock-stage .mtag::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#AA3FE3,#DD76F6)}
+  .mock-stage.in .mtag{opacity:1;transform:none}
+  .mtag.t1{left:calc(50% - 450px);top:252px}.mtag.t3{right:calc(50% - 450px);top:252px;transition-delay:.85s}
+  .mock-glow{display:none}
+  .phone{position:absolute;width:260px;aspect-ratio:390/844;border-radius:38px;background:#1B1030;padding:6px;
+    box-shadow:0 40px 70px -30px rgba(90,20,150,.55),0 10px 20px -12px rgba(40,10,70,.35)}
+  .phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px;display:block;background:#fff}
+  .phone::before{content:"";position:absolute;top:13px;left:50%;width:64px;height:18px;transform:translateX(-50%);border-radius:10px;background:#1B1030;z-index:2}
+  .mock-stage .phone{left:50%;bottom:-90px;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+  .mock-stage .phone.c{z-index:3;transform:translateX(-50%)}
+  .mock-stage .phone.l{transform:translate(calc(-50% - 290px),70px)}
+  .mock-stage .phone.r{transform:translate(calc(-50% + 290px),70px)}
+  .mock-stage:not(.in) .phone{opacity:0}
+  .mock-stage:not(.in) .phone.c{transform:translate(-50%,60px)}
+  .mock-stage:not(.in) .phone.l,.mock-stage:not(.in) .phone.r{transform:translate(-50%,120px)}
+  .mock-stage .phone.l,.mock-stage .phone.r{transition-delay:.12s}
+  .mock-tag{display:none}
+  @media(max-width:900px){
+    .mtag{display:none!important}.mock-logo{left:18px;top:16px}.mock-logo img{width:36px}.mock-logo span{font-size:11.5px}
+    .mock-stage{margin-left:0;height:380px}
+    .mock-stage .phone{width:150px;border-radius:24px;padding:4px;bottom:-60px}.mock-stage .phone img{border-radius:20px}
+    .mock-stage .phone::before{top:8px;width:40px;height:11px}
+    .mock-stage .phone.l{transform:translate(calc(-50% - 92px),40px) scale(.82)}
+    .mock-stage .phone.r{transform:translate(calc(-50% + 92px),40px) scale(.82)}
+  }
+  .flow{margin-top:34px}
+  .flow h4{font-size:11px;color:var(--ultra);font-weight:400;margin:0 0 14px;letter-spacing:.06em}
+  .flow-row{display:flex;gap:22px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+  .flow-row figure{flex:0 0 auto;margin:0;scroll-snap-align:start;position:relative}
+  .flow-row.nolink figure::after{display:none}
+  .flow-row figure:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:42%;color:var(--ultra);font-size:13px}
+  .phone.sm{position:relative;width:150px;border-radius:19px;padding:4px;box-shadow:0 14px 30px -14px rgba(15,21,56,.45)}
+  .phone.sm img{border-radius:15px}
+  .phone.sm::before{top:9px;width:40px;height:10px}
+  .flow-row figcaption{margin-top:10px;font-size:11px;color:var(--ink);max-width:150px}
+  .flow-row figcaption b{color:var(--ultra);font-weight:400;margin-right:4px}
+  @media(max-width:900px){
+    .mock-tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.mock-stage .phone,.mock-tag{transition:none}}
+
+  /* IEUM world (immersive) */
+  html,body{overflow-x:clip}
+  .ieum-world{--ultra:#A93FE3;position:relative;width:100vw;margin:40px 0 0 calc(50% - 50vw);
+    background:linear-gradient(180deg,#F7EFFF 0,#F7EFFF calc(100% - 240px),#EDEFF2 100%)}
+  .iw-scroll{background:linear-gradient(180deg,#EDEFF2 0%,#E6D6FB 8%,#C98AF6 20%,#AE4BE8 34%,#A13CDD 52%,#B65CF0 68%,#D9A8FA 84%,#F1E4FF 94%,#F7EFFF 100%)}
+  .iw-scroll{height:260vh;position:relative}
+  .iw-sticky{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;z-index:101}
+  .iw-hero,.iw-phones,.iw-tag{position:absolute;z-index:101}
+  .iw-hero{left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff;text-align:center;
+    transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity}
+  .iw-hero img{width:132px;height:auto;filter:drop-shadow(0 10px 24px rgba(90,10,150,.3))}
+  .iw-hero p{margin:0;font-family:"Pretendard",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;line-height:1.35;text-shadow:0 4px 18px rgba(90,10,150,.25)}
+  .iw-phones{left:50%;bottom:0;width:0;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+  .iw-phones{left:0;width:100%}
+  .iw-phones .phone{position:absolute;left:50%;bottom:-110px;width:330px;border-radius:50px;padding:8px;background:#1B1030;
+    box-shadow:0 50px 80px -30px rgba(70,10,120,.55),0 12px 24px -12px rgba(40,10,70,.4);will-change:transform,opacity;opacity:0}
+  .iw-phones .phone img{border-radius:42px}
+  .iw-phones .phone::before{top:17px;width:84px;height:24px;border-radius:14px;background:#1B1030}
+  .iw-phones .phone.c{z-index:3}.iw-phones .phone.l,.iw-phones .phone.r{z-index:2}
+  .iw-tag{font-family:"Pretendard",sans-serif;font-size:15px;font-weight:600;letter-spacing:-.02em;color:#8A2BC9;background:rgba(255,255,255,.94);
+    padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px -12px rgba(100,20,160,.5);display:inline-flex;align-items:center;gap:8px;opacity:0;transition:opacity .5s ease,transform .5s ease;transform:translateY(10px)}
+  .iw-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#AA3FE3,#DD76F6)}
+  .iw-tag.on{opacity:1;transform:none}
+  .iw-tag.t1{left:calc(50% - 440px);top:58%}.iw-tag.t3{left:calc(50% + 230px);top:46%}
+  .ieum-inner{max-width:1160px;margin:0 auto;padding:0 32px 140px;min-height:420px;box-sizing:border-box;position:relative;z-index:101}
+  .ieum-world .more-tg{width:100%;margin:0}
+  .ieum-world .more .body{margin-top:30px}
+  .ieum-world .brief{border-top-color:#A93FE3}
+  .ieum-world .gh{border-color:#A93FE3;color:#A93FE3}.ieum-world .gh:hover{background:#A93FE3;color:#fff}
+  .ieum-world .phone.sm{background:#1B1030}
+  @media(max-width:900px){
+    .iw-scroll{height:220vh}
+    .iw-hero img{width:96px}
+    .iw-phones .phone{width:230px;border-radius:34px;padding:6px;bottom:-80px}
+    .iw-phones .phone img{border-radius:25px}.iw-phones .phone::before{top:10px;width:50px;height:14px}
+    .iw-tag{display:none}
+  }
+  .b-mine p{margin:0;font-size:15px;line-height:1.8;color:var(--ink)}
+  .b-mine p b{font-weight:700}
+  @media(max-width:900px){
+    .ieum-world .mock-stage{height:560px;min-height:0}
+    .ieum-world .mock-stage .phone{width:200px;border-radius:30px;padding:5px;bottom:-90px}
+    .ieum-world .mock-stage .phone img{border-radius:25px}
+    .ieum-world .mock-stage .phone::before{top:10px;width:50px;height:14px}
+    .ieum-world .mock-stage .phone.l{transform:translate(calc(-50% - 120px),60px) scale(.82)}
+    .ieum-world .mock-stage .phone.r{transform:translate(calc(-50% + 120px),60px) scale(.82)}
+    .ieum-world .mock-logo{left:24px;top:28px}
+  }
+
+  /* SRSG world overrides */
+  .srsg-world{--ultra:#8E9C2E}
+  .srsg-world .iw-scroll{background:linear-gradient(180deg,#EDEFF2 0%,#F3F6DE 8%,#EAF4B4 20%,#DCEE86 34%,#CFE35A 52%,#DCEE86 68%,#EEF6C4 84%,#F7F9EA 94%,#FAFBF1 100%)}
+  .srsg-world{background:linear-gradient(180deg,#FAFBF1 0,#FAFBF1 calc(100% - 240px),#EDEFF2 100%)}
+  .srsg-world .iw-hero{color:#5A4632}
+  .srsg-world .iw-hero img{width:260px;filter:none}
+  .srsg-world .iw-hero p{text-shadow:none;color:#5A4632}
+  .srsg-world .iw-phones .phone,.srsg-world .phone.sm{background:#2B2318}
+  .srsg-world .iw-phones .phone::before{background:#2B2318}
+  .srsg-world .iw-phones .phone{box-shadow:0 50px 80px -30px rgba(90,80,20,.45),0 12px 24px -12px rgba(50,40,10,.35)}
+  .srsg-world .iw-tag{color:#5E6A12}
+  .srsg-world .iw-tag::before{background:linear-gradient(135deg,#A3B04C,#C9DE3C)}
+  .srsg-world .brief{border-top-color:#A3B04C}
+  .srsg-world .gh{border-color:#8E9C2E;color:#6E7A1E}.srsg-world .gh:hover{background:#8E9C2E;color:#fff}
+  .srsg-world .ba2{margin-top:30px}
+  @media(max-width:900px){.srsg-world .iw-hero img{width:190px}}
+
+  /* SRSG shelf variation */
+  .ieum-world.srsg-world .iw-scroll{background:linear-gradient(180deg,#EDEFF2 0%,#F2F4E2 9%,#EEF5C8 22%,#E3F0A0 38%,#D8EA7E 55%,#E6F2AE 72%,#F3F7DA 86%,#F8F9EE 100%)}
+  .ieum-world.srsg-world{background:linear-gradient(180deg,#F8F9EE 0,#F8F9EE calc(100% - 320px),#EDEFF2 100%)}
+  .ieum-world{background:linear-gradient(180deg,#F7EFFF 0,#F7EFFF calc(100% - 320px),#EDEFF2 100%)}
+  .srsg-world .iw-hero img{width:300px}
+  .srsg-world .iw-phones .phone{bottom:auto;left:50%;opacity:0;box-shadow:0 30px 50px -24px rgba(90,70,20,.45),0 8px 16px -10px rgba(60,45,10,.35)}
+  .iw-shelf{position:absolute;left:50%;height:16px;width:min(1120px,94vw);transform:translateX(-50%) scaleX(0);transform-origin:center;border-radius:3px;z-index:1;
+    background:linear-gradient(180deg,#EEDFBE 0%,#D9C294 60%,#BFA570 100%);box-shadow:0 22px 34px -12px rgba(90,70,30,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+  .srsg-world .iw-tag{box-shadow:0 12px 26px -12px rgba(80,70,10,.45)}
+  .srsg-world .iw-tag.t2{left:50%;transform:translate(-50%,10px)}.srsg-world .iw-tag.t2.on{transform:translate(-50%,0)}
+  .srsg-world .phone.sm{box-shadow:0 14px 30px -14px rgba(80,65,20,.45)}
+  /* before/after interactive */
+  .ba3{display:grid;grid-template-columns:200px 48px 200px 1fr;gap:0 18px;align-items:start;margin-top:34px}
+  .ba3 .arrow{align-self:center;color:var(--ultra);font-size:30px;text-align:center}
+  .bfig{margin:0}.bimg{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 16px 30px -18px rgba(80,65,20,.5)}
+  .bimg img{display:block;width:100%}
+  .hz{position:absolute;left:3%;width:94%;border:2px solid #8E9C2E;border-radius:10px;background:rgba(201,222,60,.16);opacity:0;transition:opacity .35s ease,box-shadow .35s ease;box-shadow:0 0 0 0 rgba(30,28,10,0)}
+  .hz.on{opacity:1;box-shadow:0 0 0 999px rgba(30,28,10,.28)}
+  .bfig figcaption{margin-top:10px;font-size:11px}
+  .ba-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;align-self:center}
+  .ba-notes li{display:flex;gap:14px;padding:14px 16px;border:1px solid rgba(142,156,46,.25);border-radius:12px;background:rgba(255,255,255,.5);cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
+  .ba-notes li b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:#8E9C2E;font-size:12px;padding-top:3px}
+  .ba-notes h5{margin:0 0 4px;font-size:15px;font-weight:700;color:#4A3A28;letter-spacing:-.02em}
+  .ba-notes p{margin:0;font-size:13.5px;line-height:1.6;color:#5d5548}
+  .ba-notes li.on{background:#fff;border-color:#A3B04C;transform:translateX(4px)}
+  @media(max-width:900px){.ba3{grid-template-columns:1fr 30px 1fr}.ba-notes{grid-column:1/-1;margin-top:18px}}
+  .phone:not(.nn)::before{display:none!important;content:none}
+  .phone.nn::before{display:block!important;content:"";position:absolute;left:50%;top:2.3%;width:30%;height:3.9%;transform:translateX(-50%);border-radius:999px;background:#000;z-index:2}
+
+  /* before/after refine */
+  .ba3{margin-top:72px;grid-template-columns:220px 56px 220px 1fr;gap:0 24px}
+  .bimg.phone.ba{display:block!important;position:relative!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;padding:5px;border-radius:27px;background:#2B2318;overflow:hidden;
+    box-shadow:0 24px 40px -24px rgba(80,65,20,.5)}
+  .bimg.phone.ba img{border:none;border-radius:22px;width:100%!important;height:auto!important;aspect-ratio:390/844;object-fit:cover;object-position:top;background:#fff;display:block}
+  .bimg .hz{left:5px;width:calc(100% - 10px)}
+  .bimg .hz{left:9px;width:calc(100% - 18px);border:1.5px solid #B8CF2E;border-radius:14px;background:transparent;box-shadow:none}
+  .bimg .hz.on{box-shadow:0 0 0 999px rgba(28,24,12,.55),0 0 0 4px rgba(201,222,60,.35)}
+  .ba-notes{gap:12px}
+  .ba-notes li{border:1px solid rgba(142,156,46,.22);border-radius:14px;background:rgba(255,255,255,.55);padding:16px 18px}
+  .ba-notes li.on{border:1px solid #A3B04C;box-shadow:0 0 0 1px #A3B04C inset;background:#fff;transform:none}
+  .bfig figcaption{margin-top:14px}
+  @media(max-width:900px){.ba3{grid-template-columns:1fr 30px 1fr;gap:0 10px}}
+
+  .bscr{position:relative;border-radius:22px;overflow:hidden;isolation:isolate}
+  .bscr img{border-radius:0!important;aspect-ratio:auto!important}
+  .bscr .hz{left:2.5%!important;width:95%!important;border:1.5px solid #C9DE3C;border-radius:10px;background:transparent;opacity:0;transition:opacity .35s ease;box-shadow:0 0 0 999px rgba(28,24,12,0)}
+  .bscr .hz.on{opacity:1;box-shadow:0 0 0 999px rgba(28,24,12,.5)}
 </style>
 </head>
 <body>
@@ -301,7 +477,7 @@
       <p class="award-line"><span>AI Builder Sprint 최우수상</span><span>PNUAI 창의융합해커톤 장려상</span><span>Techweek 해커톤 2등</span><span>웨어러블 AI 엣지 컴퓨팅 2등</span></p>
     </div>
   </div>
-  <div class="wrap hero-foot mono"><span>Busan, Korea</span><span>Move · Click to meet someone — Scroll ↓</span></div>
+  <div class="wrap hero-foot mono"><span>Move · Click to meet someone — Scroll ↓</span></div>
 </header>
 
 <div class="seam"></div>
@@ -321,17 +497,34 @@
       </div>
       <div class="question grain"><span class="mono">Question</span><p>AI가 사용자의 계획을 대신 바꿀 때, 실패감을 주지 않으면서 다시 시작하게 하려면 무엇을 어떻게 알려야 할까?</p></div>
       <dl class="info"><div><dt class="mono">What</dt><dd>AI 동적 플래너 앱</dd></div><div><dt class="mono">When</dt><dd>2026.07 – 08</dd></div><div><dt class="mono">Team</dt><dd>4인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>UX 설계 · UI 디자인 · 프론트엔드 · 백엔드</b><br><small>재계획 엔진 · Solar 흐름</small></dd></div><div><dt class="mono">Stack</dt><dd>Figma · React Native · Expo · FastAPI · Supabase · Upstage Solar</dd></div></dl>
+      <div class="ieum-world">
+      <div class="iw-scroll">
+        <div class="iw-sticky" aria-label="이음 앱 화면 목업">
+          <div class="iw-hero"><img src="img/ieum/logo_w.png" alt="이음"><p>어긋난 계획을,<br>다시 오늘에 잇다</p></div>
+          <div class="iw-phones">
+            <div class="phone l nn"><img src="img/ieum/ui014.jpg" alt="채팅으로 받은 할 일을 AI가 항목으로 분석한 화면"></div>
+            <div class="phone r nn"><img src="img/ieum/ui009.jpg" alt="마감 임박 경고 화면"></div>
+            <div class="phone c nn"><img src="img/ieum/ui011.jpg" alt="오전 결과 71점 체크인 화면"></div>
+          </div>
+          <span class="iw-tag t1">말하면 → 항목으로</span><span class="iw-tag t3">빨간 실패 대신 노란 주의</span>
+        </div>
+      </div>
+      <div class="ieum-inner">
       <button class="more-tg" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
       <div class="more"><div class="more-in">
       <div class="body">
         <div class="brief">
-          <div class="b-what"><h4 class="mono">Project</h4><p>계획이 어긋나도 하루를 놓지 않게 돕는 AI 플래너. 채팅으로 할 일을 말하면 AI가 항목으로 분석하고, 분기가 끝날 때마다 남은 7일의 계획을 자동으로 다시 배치한다.</p></div>
-          <div class="b-mine"><h4 class="mono">내가 한 것</h4><ul><li>와이어프레임 <b>8번 반복</b> (직접 제작), 캘린더·설정·공통 컴포넌트 디자인·구현</li><li>빨간 실패 대신 <b>노란 주의 톤</b> — 상태마다 표정이 다른 '이음이'로 비난하지 않는 UI</li><li><b>재계획 엔진</b> 구현 — 7일 배치, 분기별 가용 시간, 고정 일정 반영</li><li><b>Solar 자연어 분석 흐름</b>과 화면 모드 조회 API</li><li>화면 흐름·DB 구조 설계 (팀원과 공동)</li></ul></div>
+          <div class="b-what"><h4 class="mono">Project</h4><p>계획이 어긋나도 하루를 놓지 않게 돕는 AI 플래너입니다. 채팅으로 할 일을 말하면 AI가 항목으로 분석하고, 분기가 끝날 때마다 남은 7일의 계획을 자동으로 다시 배치합니다.</p></div>
+          <div class="b-mine"><h4 class="mono">Role &amp; Contribution</h4><p><b>UX 설계 · UI 디자인 · 프론트엔드 · 백엔드</b>를 맡아 참여했습니다. 와이어프레임을 여덟 번 다듬으며 화면 흐름을 직접 설계했고, 캘린더·설정 화면과 공통 컴포넌트를 디자인하고 구현했습니다. 실패를 빨간색 대신 노란 주의 톤과 상태마다 표정이 다른 이음이로 알려 주는 UI를 만들었고, 백엔드에서는 남은 7일을 다시 배치하는 <b>재계획 엔진</b>과 <b>Solar 자연어 분석 흐름</b> 구현에 기여했습니다. 화면 흐름과 DB 구조는 팀원과 함께 설계했습니다.</p></div>
         </div>
-        <figure><img src="img/ieum_states.png" alt="재계획 로딩, 마감 임박 경고, 네트워크 오류 화면"><figcaption class="mono">재계획 중 · 마감 임박 · 오류 — 상태마다 표정이 다른 '이음이'</figcaption></figure>
+        <div class="flow"><h4 class="mono">Planning flow — 계획관리</h4><div class="flow-row"><figure><div class="phone sm nn"><img src="img/ieum/ui012.jpg" alt="새 7일 시작"></div><figcaption class="mono"><b>01</b> 새 7일 시작</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui014.jpg" alt="말하면 항목으로"></div><figcaption class="mono"><b>02</b> 말하면 항목으로</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui015.jpg" alt="모호하면 되묻기"></div><figcaption class="mono"><b>03</b> 모호하면 되묻기</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui017.jpg" alt="한 번에 확인"></div><figcaption class="mono"><b>04</b> 한 번에 확인</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui018.jpg" alt="7일 재배치"></div><figcaption class="mono"><b>05</b> 7일 재배치</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui019.jpg" alt="반영 완료"></div><figcaption class="mono"><b>06</b> 반영 완료</figcaption></figure></div></div>
+        <div class="flow"><h4 class="mono">States — 상태마다 다른 이음이</h4><div class="flow-row"><figure><div class="phone sm nn"><img src="img/ieum/ui010.jpg" alt="다음 분기로 다시 잇기"></div><figcaption class="mono"><b>01</b> 다음 분기로 다시 잇기</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui008.jpg" alt="마감 임박 — 노란 주의"></div><figcaption class="mono"><b>02</b> 마감 임박 — 노란 주의</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui020.jpg" alt="실패해도 같은 요청 재사용"></div><figcaption class="mono"><b>03</b> 실패해도 같은 요청 재사용</figcaption></figure></div></div>
+        <div class="flow"><h4 class="mono">Calendar &amp; Settings</h4><div class="flow-row nolink"><figure><div class="phone sm nn"><img src="img/ieum/ui026.jpg" alt="지난 날 — 분기별 점수"></div><figcaption class="mono"><b>01</b> 지난 날 — 분기별 점수</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui025.jpg" alt="오늘 — 고정 일정과 할 일"></div><figcaption class="mono"><b>02</b> 오늘 — 고정 일정과 할 일</figcaption></figure><figure><div class="phone sm nn"><img src="img/ieum/ui027.jpg" alt="설정"></div><figcaption class="mono"><b>03</b> 설정</figcaption></figure></div></div>
         <a class="gh mono" href="https://github.com/jennishin/AI-Builder-Sprint" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       </div></div>
+      </div>
+      </div>
     </article>
 
     <!-- 02 서로서가 -->
@@ -345,17 +538,46 @@
       </div>
       <div class="question grain"><span class="mono">Question</span><p>책에 관심만 있는 사람을 실제 독서로 이어지게 하려면, 흩어진 기능이 아니라 어떤 흐름이 필요할까?</p></div>
       <dl class="info"><div><dt class="mono">What</dt><dd>캠퍼스 책 나눔 + AI 독서 가이드 (Android)</dd></div><div><dt class="mono">When</dt><dd>2026.05 – 08</dd></div><div><dt class="mono">Team</dt><dd>4인 팀</dd></div><div><dt class="mono">Role</dt><dd><b>UX 재설계 · UI 디자인 · 브랜딩 · 발표 디자인</b><br><small>프론트엔드 일부</small></dd></div><div><dt class="mono">Stack</dt><dd>Figma · Figma Make · React Native</dd></div></dl>
+      <div class="ieum-world srsg-world">
+      <div class="iw-scroll">
+        <div class="iw-sticky" aria-label="서로서가 앱 화면 목업" data-mode="shelf">
+          <div class="iw-hero"><img src="img/srsg/logo.png" alt="서로서가"><p>책으로 이어지는 우리</p></div>
+          <div class="iw-phones">
+            <div class="phone s1"><img src="img/srsg/lenders_2x.jpg" alt="책을 빌려줄 이웃 목록 화면"></div>
+            <div class="phone s2"><img src="img/srsg/home.jpg" alt="빌린 책과 나의 책이 꽂힌 책장 홈 화면"></div>
+            <div class="phone s3"><img src="img/srsg/chat_2x.jpg" alt="채팅 속 약속 잡기 카드 화면"></div>
+            <div class="iw-shelf"></div>
+          </div>
+          <span class="iw-tag t1">빌릴 이웃 고르기</span><span class="iw-tag t2">모임 카드 → 책장 홈</span><span class="iw-tag t3">채팅 속 약속 잡기 카드</span>
+        </div>
+      </div>
+      <div class="ieum-inner">
+
       <button class="more-tg" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
       <div class="more"><div class="more-in">
       <div class="body">
         <div class="brief">
-          <div class="b-what"><h4 class="mono">Project</h4><p>캠퍼스 학생끼리 책을 빌려주고, AI가 독서를 돕고, 기록이 남는 Android 서비스. 탐색 → 대여 → 독서 → AI 지원 → 기록이 하나의 흐름으로 이어진다.</p></div>
-          <div class="b-mine"><h4 class="mono">내가 한 것</h4><ul><li>원래 UI만 맡았지만, 중간보고 뒤 <b>2주 동안 UX부터 다시 설계</b></li><li>손그림 화면 흐름 → Figma 화면 60여 개</li><li>홈을 모임 카드에서 빌린 책·읽는 책이 꽂힌 <b>책장</b>으로, 채팅 속 <b>약속 잡기 카드</b></li><li>라임 그린 브랜딩 · 포스터 · 발표 디자인, 프론트엔드 일부</li></ul></div>
+          <div class="b-what"><h4 class="mono">Project</h4><p>캠퍼스 학생끼리 책을 빌려주고, AI가 독서를 돕고, 기록이 남는 Android 서비스입니다. 탐색 → 대여 → 독서 → AI 지원 → 기록이 하나의 흐름으로 이어집니다.</p></div>
+          <div class="b-mine"><h4 class="mono">Role &amp; Contribution</h4><p><b>UI 디자이너</b>로 합류했지만, 중간보고 이후 2주 동안 <b>UX부터 다시 설계</b>하는 역할로 참여했습니다. 손그림 화면 흐름을 Figma 화면 60여 개로 옮기며, 모임 카드 중심이던 홈을 빌린 책·읽는 책이 꽂힌 <b>책장</b>으로, 채팅 속 <b>약속 잡기 카드</b>로 바꾸는 데 기여했습니다. 라임 그린 브랜딩과 포스터·발표 디자인을 맡았고, 프론트엔드 일부도 구현했습니다.</p></div>
         </div>
-        <div class="ba2"><figure><img src="img/srsg_before_home.png" alt="중간보고 홈 화면"><figcaption class="mono">중간보고 — 모임 중심 홈</figcaption></figure><span class="arrow">→</span><figure><img src="img/srsg_after_home.png" alt="최종 책장 홈 화면"><figcaption class="mono">최종 — 책장 홈</figcaption></figure></div>
+        <div class="ba3" data-ba>
+          <figure class="bfig"><div class="bimg phone ba"><div class="bscr"><img src="img/srsg_before_home.png" alt="중간보고 홈 화면"><i class="hz" data-z="1" style="top:12%;height:36.5%"></i><i class="hz" data-z="2" style="top:49%;height:34.5%"></i><i class="hz" data-z="3" style="top:90.2%;height:8.6%"></i></div></div><figcaption class="mono">중간보고 — 모임 중심 홈</figcaption></figure>
+          <span class="arrow">→</span>
+          <figure class="bfig"><div class="bimg phone ba"><div class="bscr"><img src="img/srsg_after_home.png" alt="최종 책장 홈 화면"><i class="hz" data-z="1" style="top:17%;height:34%"></i><i class="hz" data-z="2" style="top:52.5%;height:31%"></i><i class="hz" data-z="3" style="top:89.3%;height:9.4%"></i></div></div><figcaption class="mono">최종 — 책장 홈</figcaption></figure>
+          <ol class="ba-notes">
+            <li data-z="1"><b>01</b><div><h5>모임 카드 → 빌린 책 책장</h5><p>모임 일정 카드가 차지하던 자리를, 지금 빌린 책과 반납까지 남은 날로 바꿨습니다.</p></div></li>
+            <li data-z="2"><b>02</b><div><h5>AI 추천 도서 → 나의 책</h5><p>남이 고른 추천 대신, 읽는 책과 다 읽은 책이 꽂히고 기록이 쌓이는 내 책장으로 바꿨습니다.</p></div></li>
+            <li data-z="3"><b>03</b><div><h5>탭 2개 → 탭 5개</h5><p>탐색 · 도서 대여 · 홈 · 채팅 · 마이페이지로 나눠, 빌리기와 읽기가 한 앱 안에서 이어지게 했습니다.</p></div></li>
+          </ol>
+        </div>
+        <div class="flow"><h4 class="mono">Borrowing flow — 빌리기</h4><div class="flow-row"><figure><div class="phone sm"><img src="img/srsg/browse.jpg" alt="책 둘러보기"></div><figcaption class="mono"><b>01</b> 책 둘러보기</figcaption></figure><figure><div class="phone sm"><img src="img/srsg/lenders.jpg" alt="빌려줄 이웃 고르기"></div><figcaption class="mono"><b>02</b> 빌려줄 이웃 고르기</figcaption></figure><figure><div class="phone sm"><img src="img/srsg/chat.jpg" alt="채팅 속 약속 카드"></div><figcaption class="mono"><b>03</b> 채팅 속 약속 카드</figcaption></figure><figure><div class="phone sm nn"><img src="img/srsg/place.jpg" alt="만날 장소 고르기"></div><figcaption class="mono"><b>04</b> 만날 장소 고르기</figcaption></figure></div></div>
+        <div class="flow"><h4 class="mono">Reading &amp; AI — 읽기</h4><div class="flow-row"><figure><div class="phone sm"><img src="img/srsg/addbook.jpg" alt="표지로 책 추가"></div><figcaption class="mono"><b>01</b> 표지로 책 추가</figcaption></figure><figure><div class="phone sm"><img src="img/srsg/reading.jpg" alt="읽는 중 기록"></div><figcaption class="mono"><b>02</b> 읽는 중 기록</figcaption></figure><figure><div class="phone sm"><img src="img/srsg/aiinit.jpg" alt="책에 대해 묻기"></div><figcaption class="mono"><b>03</b> 책에 대해 묻기</figcaption></figure><figure><div class="phone sm"><img src="img/srsg/aiex.jpg" alt="AI 추천"></div><figcaption class="mono"><b>04</b> AI 추천</figcaption></figure></div></div>
+        <div class="flow"><h4 class="mono">Explore</h4><div class="flow-row nolink"><figure><div class="phone sm nn"><img src="img/srsg/explore.jpg" alt="탐색 — 매거진 인덱스"></div><figcaption class="mono"><b>01</b> 탐색 — 매거진 인덱스</figcaption></figure><figure><div class="phone sm nn"><img src="img/srsg/magazine.jpg" alt="AI가 엮은 매거진"></div><figcaption class="mono"><b>02</b> AI가 엮은 매거진</figcaption></figure><figure><div class="phone sm nn"><img src="img/srsg/login.jpg" alt="부산대 메일 로그인"></div><figcaption class="mono"><b>03</b> 부산대 메일 로그인</figcaption></figure></div></div>
         <a class="gh mono" href="https://github.com/jennishin/seoroseoga" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       </div></div>
+      </div>
+      </div>
     </article>
 
 
@@ -369,10 +591,8 @@
         <button class="more-tg sm" type="button" aria-expanded="false" aria-label="자세히 보기"><span class="cv"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="more"><div class="more-in">
         <ul>
-          <li>ESP32S3 원형 디스플레이로 만든 손목 위 운동 코치 — 동작 분류, 타이머·스톱워치·만보기, 프레젠테이션 리모컨</li>
-          <li><b>PM</b> — 기획, 기능 범위와 역할 분담, 진행 관리</li>
-          <li><b>운동 동작 분류</b> — 센서 데이터로 Edge Impulse 모델을 만들어 분류 기준값을 찾고, 그 기준값으로 쉬기·걷기·뛰기를 분류해 운동 보조 화면에 표시</li>
-          <li>카메라 화상 회의는 배선에 접지가 없다고 판단해 범위에서 제외, 한글 경로 ESP32 빌드 오류 해결</li>
+          <li>ESP32S3 원형 디스플레이로 만든 손목 위 운동 코치. 운동 동작 분류, 타이머·스톱워치·만보기, 프레젠테이션 리모컨 기능을 담았습니다.</li>
+          <li><b>PM</b>으로 참여해 기획, 기능 범위와 역할 분담, 진행 관리를 맡았습니다. 센서 데이터로 Edge Impulse 모델을 만들어 분류 기준값을 찾고, 그 기준값으로 쉬기·걷기·뛰기를 나누는 <b>운동 동작 분류</b>에 기여했습니다.</li>
           <li><a href="https://github.com/jennishin/general-purpose-watch" target="_blank" style="color:var(--ultra);font-weight:700">GitHub ↗</a></li>
         </ul>
         </div></div>
@@ -502,7 +722,7 @@
     const m=W<900; step=m?5:Math.round(Math.max(6,Math.min(8,W/170)));
     people=m
       ?[makeGroup([['stand',0]],W*.22,H-56,110),makeGroup([['walkR',0]],W*.5,H-90,70),makeGroup([['point',0]],W*.76,H-66,96)]
-      :[makeGroup([['stand',0]],W*.8,H*.9,H*.4),                     // 서 있는 사람 (앞)
+      :[makeGroup([['stand',0]],W*.8,H*.855,H*.38),                     // 서 있는 사람 (앞)
         makeGroup([['point',0]],W*.93,H*.62,H*.24),                    // 손을 뻗는 사람 (뒤)
         makeGroup([['walkR',0]],W*.655,H*.52,H*.15)];                  // 걸어가는 사람 (멀리)
     fog=[];added=0;
@@ -556,9 +776,88 @@ document.querySelectorAll('.more-tg').forEach(function(b){
     b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
     var items=box.querySelectorAll('.body>*, .more-in>ul>li');
     items.forEach(function(el,i){el.style.transitionDelay=open?(120+i*70)+'ms':'0ms'});
-    if(!open){var t=b.closest('article');if(t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'})}
+    if(!open){var bt=b.getBoundingClientRect().top;if(bt<0||bt>innerHeight-60){scrollTo({top:scrollY+bt-innerHeight*.55,behavior:'smooth'})}}
   });
 });
+</script>
+
+<script>
+(function(){var st=document.querySelectorAll('.mock-stage');
+ if(!('IntersectionObserver' in window)){st.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
+ st.forEach(function(e){io.observe(e)});
+ window.addEventListener('scroll',function(){st.forEach(function(e){var r=e.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight;
+   e.querySelectorAll('.phone.l,.phone.r').forEach(function(p,i){p.style.translate='0 '+(k*-30).toFixed(1)+'px'})})},{passive:true});
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.iw-scroll').forEach(function(sc){if(sc.querySelector('[data-mode=shelf]'))return;(function(){
+ var hero=sc.querySelector('.iw-hero'),c=sc.querySelector('.phone.c'),l=sc.querySelector('.phone.l'),r=sc.querySelector('.phone.r'),tags=sc.querySelectorAll('.iw-tag');
+ var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function cl(x){return Math.max(0,Math.min(1,x))}
+ function seg(p,a,b){return cl((p-a)/(b-a))}
+ function ease(t){return 1-Math.pow(1-t,3)}
+ function u(){var vh=innerHeight,rect=sc.getBoundingClientRect(),tot=rect.height-vh;
+   var p=red?1:cl(-rect.top/tot), pre=cl((vh-rect.top)/vh); // pre: entering
+   var mob=innerWidth<=900, spread=0;
+   // hero: fade in while entering / early, then lift up and shrink
+   var hi=ease(red?1:Math.max(seg(pre,.45,1),0)), lift=ease(seg(p,.22,.5));
+   var hh=hero.offsetHeight, sc2=.62, top0=mob?28:36, gap=mob?40:56, over=mob?80:110;
+   var topY=(top0+hh*sc2/2)-vh/2;
+   var reserved=top0+hh*sc2+gap, Hp=vh-reserved+over, Wp=Math.max(mob?170:200,Math.min(mob?230:330,Hp*390/844 - 0));
+   [c,l,r].forEach(function(e){e.style.width=Wp.toFixed(0)+'px';var R=Wp*.12,P=Math.max(4,Wp*.02);e.style.borderRadius=R+'px';e.style.padding=P+'px';e.firstElementChild.style.borderRadius=(R-P)+'px'});
+   spread=Wp*(mob?.44:.71);
+   hero.style.opacity=hi;
+   hero.style.transform='translate(-50%,calc(-50% + '+((1-hi)*30+lift*topY).toFixed(1)+'px)) scale('+(1-lift*(1-sc2)).toFixed(3)+')';
+   // phones rise
+   var pc=ease(seg(p,.32,.62)), ps=ease(seg(p,.42,.74));
+   c.style.opacity=pc; c.style.transform='translate(-50%,'+((1-pc)*vh*.7).toFixed(1)+'px)';
+   l.style.opacity=ps; l.style.transform='translate(calc(-50% - '+(ps*spread).toFixed(1)+'px),'+((1-ps)*vh*.7+ (mob?40:70)).toFixed(1)+'px) rotate('+(-ps*4).toFixed(2)+'deg) scale(.9)';
+   r.style.opacity=ps; r.style.transform='translate(calc(-50% + '+(ps*spread).toFixed(1)+'px),'+((1-ps)*vh*.7+ (mob?40:70)).toFixed(1)+'px) rotate('+(ps*4).toFixed(2)+'deg) scale(.9)';
+   tags.forEach(function(t){t.classList.toggle('on',p>.8)});
+ }
+ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+})()});
+</script>
+
+<script>
+(function(){
+ function cl(x){return Math.max(0,Math.min(1,x))}function seg(p,a,b){return cl((p-a)/(b-a))}function ease(t){return 1-Math.pow(1-t,3)}
+ var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.iw-sticky[data-mode=shelf]').forEach(function(st){
+  var sc=st.parentElement,hero=st.querySelector('.iw-hero'),ph=[st.querySelector('.s1'),st.querySelector('.s2'),st.querySelector('.s3')],shelf=st.querySelector('.iw-shelf'),tags=st.querySelectorAll('.iw-tag');
+  function u(){var vh=innerHeight,vw=document.documentElement.clientWidth,r=sc.getBoundingClientRect(),tot=r.height-vh;
+   var p=red?1:cl(-r.top/tot),pre=cl((vh-r.top)/vh),mob=vw<=900;
+   var hi=ease(red?1:seg(pre,.45,1)),lift=ease(seg(p,.2,.45));
+   var hh=hero.offsetHeight,s2=.6,top0=mob?28:36,gap=mob?36:48,shelfB=mob?60:72;
+   hero.style.opacity=hi;
+   hero.style.transform='translate(-50%,calc(-50% + '+((1-hi)*30+lift*((top0+hh*s2/2)-vh/2)).toFixed(1)+'px)) scale('+(1-lift*(1-s2)).toFixed(3)+')';
+   var avail=vh-(top0+hh*s2+gap)-shelfB-16, W=Math.min(avail*390/844,(vw*(mob?.96:.86)-2*(mob?10:40))/3,mob?150:300), g=mob?10:44;
+   var shelfY=vh-shelfB;
+   shelf.style.top=shelfY+'px';
+   var sp=ease(seg(p,.28,.45)); shelf.style.transform='translateX(-50%) scaleX('+sp.toFixed(3)+')';
+   ph.forEach(function(e,i){e.style.width=W.toFixed(0)+'px';var R=W*.12,P=Math.max(4,W*.02);e.style.borderRadius=R+'px';e.style.padding=P+'px';e.firstElementChild.style.borderRadius=(R-P)+'px';var H=W*844/390;e.style.top=(shelfY-H)+'px';
+     var t=ease(seg(p,.38+i*.1,.6+i*.1)), fx=(i-1)*(W+g);
+     var startX=vw*.6+i*40;
+     e.style.opacity=t; e.style.transform='translate(calc(-50% + '+(fx+(1-t)*startX).toFixed(1)+'px),'+(-(1-t)*24).toFixed(1)+'px) rotate('+((1-t)*8).toFixed(2)+'deg)';
+     e.style.transformOrigin='50% 100%';});
+   tags.forEach(function(t,i){t.classList.toggle('on',p>.86);});
+   var t1=tags[0],t2=tags[1],t3=tags[2];
+   if(!mob){var H=W*844/390;t1.style.left='calc(50% - '+(W*1.5+g+40)+'px)';t1.style.top=(shelfY-H*.62)+'px';t3.style.left='calc(50% + '+(W*1.5+g-120)+'px)';t3.style.top=(shelfY-H*.82)+'px';t2.style.top=(shelfY-H-26)+'px';t2.style.left='50%';}
+  }
+  addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+ });
+ document.querySelectorAll('[data-ba]').forEach(function(box){
+  var lis=box.querySelectorAll('.ba-notes li'),cur=1,auto=true,timer;
+  function set(z){cur=z;box.querySelectorAll('.hz').forEach(function(h){h.classList.toggle('on',+h.dataset.z===z)});lis.forEach(function(l){l.classList.toggle('on',+l.dataset.z===z)});}
+  lis.forEach(function(l){l.addEventListener('mouseenter',function(){auto=false;set(+l.dataset.z)});l.addEventListener('click',function(){auto=false;set(+l.dataset.z)});});
+  box.querySelectorAll('.hz').forEach(function(h){h.style.pointerEvents='none'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(cur);clearInterval(timer);timer=setInterval(function(){if(auto)set(cur%3+1)},2600)}else clearInterval(timer)})},{threshold:.4});
+  io.observe(box);
+ });
+})();
 </script>
 </body>
 </html>
